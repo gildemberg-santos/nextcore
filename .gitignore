@@ -1,0 +1,19 @@
+# Dependências e build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Ambiente e logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Sistema / editores
+.DS_Store
+
+# Temporários
+.tmp/
+coverage/

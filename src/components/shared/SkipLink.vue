@@ -1,0 +1,3 @@
+<template>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+</template>

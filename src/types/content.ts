@@ -1,0 +1,44 @@
+export type NavItem = {
+  label: string
+  to: string
+  hash?: string
+}
+
+export type ServiceIconName = 'systems' | 'platform' | 'code' | 'integrations' | 'automation' | 'ai'
+
+export type Service = {
+  id: string
+  slug: string
+  order: string
+  title: string
+  subtitle: string
+  summary: string
+  description: string
+  icon: ServiceIconName
+  deliverables: string[]
+  fit: string[]
+  related?: string[]
+}
+
+export type ProcessStep = {
+  id: string
+  order: string
+  title: string
+  description: string
+  detail: string
+}
+
+export type Principle = {
+  id: string
+  order: string
+  title: string
+  description: string
+}
+
+export type PaletteTone = {
+  id: string
+  name: string
+  hex: string
+  meaning: string
+  onLight?: boolean
+}
