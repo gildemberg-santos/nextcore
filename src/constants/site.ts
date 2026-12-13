@@ -24,9 +24,11 @@ export const SITE = {
   copyright: `© ${new Date().getFullYear()} NextCore. Todos os direitos reservados.`,
 } as const
 
+const DEFAULT_WHATSAPP = '558591365507'
+
 export const CONTACT = {
   email: readEnv(import.meta.env.VITE_CONTACT_EMAIL),
-  whatsapp: readEnv(import.meta.env.VITE_CONTACT_WHATSAPP),
+  whatsapp: readEnv(import.meta.env.VITE_CONTACT_WHATSAPP) || DEFAULT_WHATSAPP,
   linkedin: readEnv(import.meta.env.VITE_CONTACT_LINKEDIN),
 } as const
 

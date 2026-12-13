@@ -52,12 +52,13 @@ Copie `.env.example` para `.env` e preencha o que estiver confirmado:
 ```bash
 VITE_SITE_URL=            # URL absoluta de produção, sem barra final
 VITE_CONTACT_EMAIL=
-VITE_CONTACT_WHATSAPP=    # somente dígitos, com DDI
+VITE_CONTACT_WHATSAPP=    # opcional: padrão wa.me/558591365507
 VITE_CONTACT_LINKEDIN=    # URL completa do perfil
 ```
 
 - Sem `VITE_SITE_URL`, canonical e Open Graph usam a origem em que o site está aberto e o sitemap não é gerado.
-- Sem nenhum canal de contato, o site exibe “Canais oficiais em definição” em vez de links inventados. Com e-mail configurado, o formulário de briefing monta um `mailto:` local — nenhum dado é enviado a servidores.
+- O WhatsApp já tem número confirmado como padrão; a página de contato abre a conversa com mensagem pronta para orçamento. E-mail e LinkedIn sem valor permanecem “em definição”.
+- Com e-mail configurado, o formulário de briefing monta um `mailto:` local — nenhum dado é enviado a servidores.
 
 ## Estrutura
 
@@ -116,7 +117,7 @@ convert public/assets/brand/nextcore-icon-512.png -resize 32x32 public/favicon-3
 
 - [ ] Confirmar disponibilidade do nome **NextCore** no INPI.
 - [ ] Confirmar disponibilidade e registro do domínio; configurar `VITE_SITE_URL`.
-- [ ] Definir canais oficiais de contato e preencher o `.env`.
+- [ ] Definir e confirmar e-mail e LinkedIn oficiais (WhatsApp já configurado).
 - [ ] Revisar o briefing visual e as imagens de referência com quem tem acesso a elas.
 - [ ] Rodar `make test` e a verificação responsiva (375/768/1280) no build final.
 

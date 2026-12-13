@@ -3,7 +3,15 @@ export const CONTACT_PAGE = {
     eyebrow: 'Contato',
     title: 'Vamos construir o próximo núcleo?',
     intro:
-      'Conte o que você quer construir. A NextCore transforma a ideia em direção, estrutura e software — do primeiro diagnóstico à próxima versão.',
+      'Conte o que você quer construir. O caminho mais rápido para orçamento e primeiras dúvidas é o WhatsApp — a conversa abre com uma mensagem pronta.',
+  },
+  whatsapp: {
+    eyebrow: 'Contato direto',
+    title: 'Prefere conversar agora?',
+    description:
+      'Chame no WhatsApp para falar sobre orçamento, prazos e o que você quer construir. A mensagem já vai preenchida — você revisa antes de enviar.',
+    cta: 'Falar no WhatsApp',
+    message: 'Olá! Vim pelo site da NextCore e gostaria de falar sobre um orçamento.',
   },
   steps: {
     eyebrow: '01 — Próximo passo',
@@ -46,10 +54,7 @@ export const CONTACT_PAGE = {
       'A NextCore está em fase de lançamento. Em breve, nossos canais de atendimento estarão disponíveis. Enquanto isso, explore as soluções e volte para conversar.',
   },
   channels: {
-    eyebrow: 'Canais diretos',
-    title: 'Canais oficiais.',
-    description:
-      'Escolha o canal que preferir para falar com a NextCore. Se quiser conhecer melhor o trabalho antes, explore as soluções.',
+    eyebrow: 'Outros canais',
     linkLabel: 'Explorar soluções',
   },
   form: {

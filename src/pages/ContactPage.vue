@@ -4,7 +4,7 @@ import { useSeo } from '@/composables/useSeo'
 import { CONTACT, HAS_CONTACT, HAS_EMAIL } from '@/constants/site'
 import { CONTACT_PAGE } from '@/data/contact'
 import { SERVICES } from '@/data/services'
-import { getContactLinks } from '@/utils/contact'
+import { getContactLinks, getWhatsAppHref } from '@/utils/contact'
 import { organizationNode } from '@/utils/jsonLd'
 import { getAbsoluteSiteUrl, organizationId } from '@/utils/siteUrl'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -15,6 +15,8 @@ import BaseHeading from '@/components/ui/BaseHeading.vue'
 import PageHero from '@/components/ui/PageHero.vue'
 
 const contactLinks = getContactLinks()
+const whatsappHref = getWhatsAppHref()
+const otherChannels = contactLinks.filter((item) => item.id !== 'whatsapp')
 
 const form = reactive({
   name: '',
@@ -44,7 +46,7 @@ useSeo({
 })
 
 function submitBriefing() {
-  if (!CONTACT.email) return
+  if (!HAS_EMAIL) return
 
   const subject = `Novo projeto — ${form.name || 'NextCore'}`
   const lines = [
@@ -67,7 +69,16 @@ function submitBriefing() {
       :title="CONTACT_PAGE.hero.title"
       :intro="CONTACT_PAGE.hero.intro"
       title-id="titulo-contato"
-    />
+    >
+      <template #actions>
+        <BaseButton :href="whatsappHref" external icon="whatsapp">
+          {{ CONTACT_PAGE.whatsapp.cta }}
+        </BaseButton>
+        <BaseButton to="/solucoes" variant="secondary" icon="arrow-right">
+          {{ CONTACT_PAGE.channels.linkLabel }}
+        </BaseButton>
+      </template>
+    </PageHero>
 
     <section class="pb-[var(--section-space)]" aria-labelledby="titulo-proximo-passo">
       <BaseContainer>
@@ -218,32 +229,43 @@ function submitBriefing() {
               v-else-if="HAS_CONTACT"
               class="rounded-[var(--radius-card)] border border-line bg-ink-soft p-6 md:p-8"
             >
-              <BaseEyebrow :spacing="false">{{ CONTACT_PAGE.channels.eyebrow }}</BaseEyebrow>
+              <BaseEyebrow :spacing="false">{{ CONTACT_PAGE.whatsapp.eyebrow }}</BaseEyebrow>
               <h2 class="mt-4 text-2xl font-semibold tracking-[-0.03em] text-paper">
-                {{ CONTACT_PAGE.channels.title }}
+                {{ CONTACT_PAGE.whatsapp.title }}
               </h2>
               <p class="mt-3 max-w-[46ch] text-sm leading-relaxed text-muted">
-                {{ CONTACT_PAGE.channels.description }}
+                {{ CONTACT_PAGE.whatsapp.description }}
               </p>
 
-              <ul class="mt-7 grid gap-3 border-t border-line pt-6">
-                <li v-for="item in contactLinks" :key="item.id">
-                  <a
-                    :href="item.href"
-                    :target="item.external ? '_blank' : undefined"
-                    :rel="item.external ? 'noopener noreferrer' : undefined"
-                    class="inline-flex min-h-[var(--target-min)] items-center gap-2.5 text-sm text-paper hover:text-electric-pale"
-                  >
-                    <AppIcon :name="item.icon" :size="16" />
-                    {{ item.label }}
-                    <span v-if="item.external" class="sr-only">(abre em nova aba)</span>
-                  </a>
-                </li>
-              </ul>
-
-              <BaseButton to="/solucoes" variant="secondary" icon="arrow-right" class="mt-7">
-                {{ CONTACT_PAGE.channels.linkLabel }}
+              <BaseButton :href="whatsappHref" external icon="whatsapp" block class="mt-7">
+                {{ CONTACT_PAGE.whatsapp.cta }}
               </BaseButton>
+
+              <div v-if="otherChannels.length" class="mt-7 border-t border-line pt-6">
+                <p class="text-[0.625rem] tracking-[0.18em] text-muted uppercase">
+                  {{ CONTACT_PAGE.channels.eyebrow }}
+                </p>
+                <ul class="mt-4 grid gap-3">
+                  <li v-for="item in otherChannels" :key="item.id">
+                    <a
+                      :href="item.href"
+                      :target="item.external ? '_blank' : undefined"
+                      :rel="item.external ? 'noopener noreferrer' : undefined"
+                      class="inline-flex min-h-[var(--target-min)] items-center gap-2.5 text-sm text-muted-strong hover:text-paper"
+                    >
+                      <AppIcon :name="item.icon" :size="16" />
+                      {{ item.label }}
+                      <span v-if="item.external" class="sr-only">(abre em nova aba)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-7 border-t border-line pt-6">
+                <BaseButton to="/solucoes" variant="secondary" icon="arrow-right">
+                  {{ CONTACT_PAGE.channels.linkLabel }}
+                </BaseButton>
+              </div>
             </div>
 
             <div

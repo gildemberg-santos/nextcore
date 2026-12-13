@@ -1,4 +1,5 @@
 import { CONTACT, HAS_EMAIL } from '@/constants/site'
+import { CONTACT_PAGE } from '@/data/contact'
 import type { IconName } from '@/types/icons'
 
 export type ContactLink = {
@@ -7,6 +8,12 @@ export type ContactLink = {
   href: string
   icon: IconName
   external?: boolean
+}
+
+export function getWhatsAppHref(message: string = CONTACT_PAGE.whatsapp.message): string {
+  const digits = CONTACT.whatsapp.replace(/\D/g, '')
+  if (!digits) return ''
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
 }
 
 export function getContactLinks(): ContactLink[] {
@@ -27,7 +34,7 @@ export function getContactLinks(): ContactLink[] {
       links.push({
         id: 'whatsapp',
         label: 'WhatsApp',
-        href: `https://wa.me/${digits}`,
+        href: getWhatsAppHref(),
         icon: 'whatsapp',
         external: true,
       })
