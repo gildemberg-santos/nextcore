@@ -7,7 +7,6 @@ import { useScrolled } from '@/composables/useScrolled'
 import type { NavItem } from '@/types/content'
 import BrandLogo from '@/components/shared/BrandLogo.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseContainer from '@/components/ui/BaseContainer.vue'
 
 const route = useRoute()
@@ -119,10 +118,6 @@ function isActive(item: NavItem) {
         </RouterLink>
       </nav>
 
-      <div class="hidden md:block">
-        <BaseButton to="/contato" class="px-5 py-2.5 text-[0.8125rem]">Iniciar projeto</BaseButton>
-      </div>
-
       <button
         ref="menuButton"
         type="button"
@@ -192,8 +187,7 @@ function isActive(item: NavItem) {
         </nav>
 
         <div class="mt-auto pt-10">
-          <BaseButton to="/contato" block @click="mobileOpen = false"> Iniciar projeto </BaseButton>
-          <p class="mt-5 text-xs leading-relaxed text-muted">{{ SITE.slogan }}</p>
+          <p class="text-xs leading-relaxed text-muted">{{ SITE.slogan }}</p>
         </div>
       </aside>
     </div>

@@ -260,12 +260,6 @@ function submitBriefing() {
                   </li>
                 </ul>
               </div>
-
-              <div class="mt-7 border-t border-line pt-6">
-                <BaseButton to="/solucoes" variant="secondary" icon="arrow-right">
-                  {{ CONTACT_PAGE.channels.linkLabel }}
-                </BaseButton>
-              </div>
             </div>
 
             <div
