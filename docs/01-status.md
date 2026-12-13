@@ -1,0 +1,60 @@
+# Status — NextCore
+
+Atualizado em 2026-12-13.
+
+## Estado
+
+Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum canal de contato real, domínio ou dado oficial foi inventado.
+
+## Implementado
+
+- **Rotas:** Home, Soluções, Detalhe de solução (seis slugs), Sobre, Contato e 404 (`noindex`).
+- **Layout:** header sticky com menu mobile em drawer (foco, ESC, scroll lock, `aria-expanded`), skip link, main focável na troca de rota, footer com assinatura da marca.
+- **Conteúdo:** seis serviços com entregáveis e contexto, processo em quatro etapas, princípios, manifesto da marca, FAQ de contato, paleta e identidade.
+- **Copy centralizada:** títulos, intros, CTAs, rótulos e textos de estado vivem em `src/data/*`; componentes e páginas apenas consomem os dados.
+- **SEO:** `useSeo` por rota (title, description, canonical, OG, Twitter), JSON-LD (`Organization`, `WebSite`, `Service`, `BreadcrumbList`, `AboutPage`, `ContactPage`), `robots.txt` no postbuild e `sitemap.xml` quando `VITE_SITE_URL` existe.
+- **Marca:** símbolo N em SVG, favicon SVG/PNG, ícones PWA 192/512, Apple touch icon e OG 1200×630.
+- **Fontes:** Sora self-hosted (latin e latin-ext), preload no HTML.
+- **Contato direto:** WhatsApp confirmado (`wa.me/558591365507`) com link `wa.me`, mensagem pronta para orçamento; botão no hero e card de contato da página `/contato`, além do footer.
+- **Estados pendentes:** e-mail e LinkedIn sem valor exibem “Canais oficiais em definição” no painel de canais; o formulário de briefing só aparece quando existe e-mail válido; WhatsApp exige dígitos e LinkedIn exige URL `http(s)`.
+- **Acessibilidade:** foco visível, alvos mínimos de 44px, `prefers-reduced-motion` respeitado em CSS e JS, links externos com `rel="noopener noreferrer"` e aviso para leitor de tela, sem `v-html`.
+- **Documentação:** `README.md`, `AGENTS.md`, briefing de marca e este status.
+
+## Verificação executada
+
+- `npm run lint` — sem erros ou avisos.
+- `npm run typecheck` — sem erros.
+- `npm run build` — concluído; postbuild gerou `robots.txt` (sem sitemap enquanto o domínio não existe).
+- Verificação em Chrome headless, rotas principais + 404, nas larguras **375, 768 e 1280**:
+  - sem overflow horizontal no documento;
+  - um `h1` por página;
+  - sem erros de console ou exceções;
+  - `lang="pt-BR"`, description, canonical e OG presentes (404 sem canonical);
+  - menu mobile abre, foca o botão fechar, trava o scroll e fecha com ESC, devolvendo o scroll.
+- Revisão final aplicada: copy centralizada em `src/data`, foco visível reforçado em faixas coloridas, alvos de 44px em todos os links, `Organization` com `@id`/logo e `sameAs` apenas quando configurado, ícones não usados removidos.
+- Build de teste com env preenchido: `sitemap.xml`, `robots.txt`, canonical/OG absolutos e formulário de contato com canais reais funcionando.
+
+## Pendências
+
+| Item                | Situação                           | Ação                                                                                 |
+| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------ |
+| Nome no INPI        | Não verificado                     | Consultar/registrar antes do lançamento oficial                                      |
+| Domínio             | Não definido                       | Registrar e preencher `VITE_SITE_URL`                                                |
+| E-mail oficial      | Não definido                       | Preencher `VITE_CONTACT_EMAIL`                                                       |
+| WhatsApp oficial    | Confirmado: wa.me/558591365507     | Padrão em `src/constants/site.ts`; sobrescrever via `VITE_CONTACT_WHATSAPP` se mudar |
+| LinkedIn oficial    | Não definido                       | Preencher `VITE_CONTACT_LINKEDIN`                                                    |
+| Referências visuais | Imagens anexadas não inspecionadas | Revisar com quem tem acesso                                                          |
+| Node local          | `v22.11.0`                         | Atualizar para Node 24 LTS (Vite/ESLint pedem versões mais novas)                    |
+
+## Observações
+
+- Canonical/OG usam `window.location.origin` quando `VITE_SITE_URL` está vazio; em produção, definir a variável para fixar a URL correta.
+- O formulário de contato monta um `mailto:` local, sem backend nem coleta de dados.
+- Textos são derivados do briefing; nenhum cliente, case, métrica ou depoimento foi criado.
+
+## Próximos passos sugeridos
+
+1. Confirmar INPI e domínio.
+2. Preencher canais de contato no `.env` e revisar os estados de contato.
+3. Revisar copy e identidade visual com o time.
+4. Rodar `make test` e nova verificação responsiva no build de produção.

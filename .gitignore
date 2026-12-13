@@ -11,6 +11,10 @@ dist-ssr/
 !.env.example
 *.log
 
+# Documentação do projeto (a regra global do usuário ignora docs/*)
+!docs/
+!docs/**
+
 # Sistema / editores
 .DS_Store
 
