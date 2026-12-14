@@ -130,7 +130,9 @@ function isActive(item: NavItem) {
         <AppIcon :name="mobileOpen ? 'close' : 'menu'" :size="20" />
       </button>
     </BaseContainer>
+  </header>
 
+  <Teleport to="body">
     <div
       :class="['fixed inset-0 z-[60] md:hidden', mobileOpen ? '' : 'pointer-events-none']"
       :aria-hidden="!mobileOpen"
@@ -152,7 +154,7 @@ function isActive(item: NavItem) {
         aria-modal="true"
         aria-label="Menu de navegação"
         :class="[
-          'absolute top-0 right-0 flex h-full w-[min(22rem,88vw)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-ink-deep p-6 shadow-2xl transition-transform duration-300',
+          'absolute top-0 right-0 flex h-dvh w-[min(22rem,88vw)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-ink-deep p-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl transition-transform duration-300',
           mobileOpen ? 'translate-x-0' : 'translate-x-full',
         ]"
       >
@@ -182,7 +184,9 @@ function isActive(item: NavItem) {
             @click="mobileOpen = false"
           >
             <span>{{ item.label }}</span>
-            <span class="text-[0.625rem] tracking-[0.16em] text-muted">0{{ index + 1 }}</span>
+            <span aria-hidden="true" class="text-[0.625rem] tracking-[0.16em] text-muted">
+              0{{ index + 1 }}
+            </span>
           </RouterLink>
         </nav>
 
@@ -191,5 +195,5 @@ function isActive(item: NavItem) {
         </div>
       </aside>
     </div>
-  </header>
+  </Teleport>
 </template>
