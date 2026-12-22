@@ -1,0 +1,155 @@
+package httpapi
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/cookiejar"
+	"net/http/httptest"
+	"os"
+	"testing"
+	"time"
+
+	"github.com/gildemberg-santos/nextcore/api/internal/platform/ratelimit"
+	"github.com/gildemberg-santos/nextcore/api/internal/repository"
+	"github.com/gildemberg-santos/nextcore/api/internal/service"
+)
+
+type client struct {
+	t    *testing.T
+	http *http.Client
+	base string
+}
+
+func (c client) call(method, path string, body any, wantStatus int) map[string]any {
+	c.t.Helper()
+	var reader io.Reader
+	if body != nil {
+		raw, _ := json.Marshal(body)
+		reader = bytes.NewReader(raw)
+	}
+	request, _ := http.NewRequest(method, c.base+"/api/v1/admin"+path, reader)
+	response, err := c.http.Do(request)
+	if err != nil {
+		c.t.Fatal(err)
+	}
+	defer response.Body.Close()
+	var envelope map[string]any
+	_ = json.NewDecoder(response.Body).Decode(&envelope)
+	if response.StatusCode != wantStatus {
+		c.t.Fatalf("%s %s: status %d, want %d (%v)", method, path, response.StatusCode, wantStatus, envelope)
+	}
+	return envelope
+}
+
+func data(envelope map[string]any) map[string]any { return envelope["data"].(map[string]any) }
+
+func items(envelope map[string]any) []any { return envelope["data"].([]any) }
+
+// TestAdminFlow needs MONGO_TEST_URI and is skipped without it.
+func TestAdminFlow(t *testing.T) {
+	uri := os.Getenv("MONGO_TEST_URI")
+	if uri == "" {
+		t.Skip("MONGO_TEST_URI not set")
+	}
+	ctx := context.Background()
+	store, err := repository.Connect(ctx, uri, "nextcore_test_"+time.Now().Format("150405000000"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close(ctx)
+	if err := store.EnsureIndexes(ctx); err != nil {
+		t.Fatal(err)
+	}
+	auth := service.NewAuth(store)
+	const password = "test-only-password"
+	if _, err := auth.BootstrapOwner(ctx, "Test", "owner@example.test", password); err != nil {
+		t.Fatal(err)
+	}
+	limiter, _ := ratelimit.New(5, time.Minute)
+	server := httptest.NewServer(NewRouter(Dependencies{
+		Auth: auth, Business: service.NewBusiness(store, time.UTC),
+		CookieName: "test_admin", LoginLimiter: limiter, Logger: slog.Default(),
+	}))
+	defer server.Close()
+	jar, _ := cookiejar.New(nil)
+	c := client{t: t, http: &http.Client{Jar: jar}, base: server.URL}
+
+	c.call("GET", "/customers", nil, 401)
+	forged, _ := http.NewRequest("POST", server.URL+"/api/v1/admin/auth/logout", nil)
+	forged.Header.Set("Origin", "https://attacker.example")
+	response, err := c.http.Do(forged)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = response.Body.Close()
+	if response.StatusCode != http.StatusForbidden {
+		t.Fatalf("cross-origin mutation: status %d", response.StatusCode)
+	}
+	c.call("POST", "/auth/login", map[string]string{"email": "owner@example.test", "password": "wrong"}, 401)
+	c.call("POST", "/auth/login", map[string]string{"email": "Owner@Example.test", "password": password}, 200)
+
+	customer := data(c.call("POST", "/customers", map[string]any{"name": "Cliente Teste", "status": "active"}, 201))
+	id := customer["id"].(string)
+
+	month := time.Now().UTC().Format("2006-01")
+	today := time.Now().UTC().Format("2006-01-02")
+	order := map[string]any{
+		"customerId": id, "title": "Sistema", "totalCents": 100000, "installments": 3,
+		"firstDueDate": today, "status": "quote",
+	}
+	orderID := data(c.call("POST", "/orders", order, 201))["id"].(string)
+	if got := len(items(c.call("GET", "/charges", nil, 200))); got != 0 {
+		t.Fatalf("quote must not be charged, got %d", got)
+	}
+	order["status"] = "approved"
+	c.call("PUT", "/orders/"+orderID, order, 200)
+	charges := items(c.call("GET", "/charges", nil, 200))
+	if len(charges) != 3 {
+		t.Fatalf("want 3 installments, got %d", len(charges))
+	}
+	first := charges[0].(map[string]any)
+	firstID := first["id"].(string)
+	c.call("POST", "/charges/"+firstID+"/pay", map[string]string{}, 200)
+	c.call("POST", "/charges/"+firstID+"/pay", map[string]string{}, 409)
+	c.call("DELETE", "/orders/"+orderID, nil, 422)
+	c.call("DELETE", "/customers/"+id, nil, 422)
+
+	// Changing the total keeps the paid installment and splits the rest.
+	order["totalCents"] = 133333
+	c.call("PUT", "/orders/"+orderID, order, 200)
+	var sum float64
+	for _, item := range items(c.call("GET", "/charges", nil, 200)) {
+		sum += item.(map[string]any)["amountCents"].(float64)
+	}
+	if sum != 133333 {
+		t.Fatalf("charges must add up to the total, got %v", sum)
+	}
+
+	subscription := map[string]any{
+		"customerId": id, "title": "Suporte", "amountCents": 5000, "dueDay": 31,
+		"startMonth": month, "status": "active",
+	}
+	c.call("POST", "/subscriptions", subscription, 201)
+	c.call("GET", "/charges", nil, 200)
+	if got := len(items(c.call("GET", "/charges", nil, 200))); got != 4 {
+		t.Fatalf("monthly charge must be created once, got %d charges", got)
+	}
+
+	c.call("POST", "/cash", map[string]any{"type": "out", "amountCents": 1000, "date": today, "description": "Despesa"}, 201)
+	flow := data(c.call("GET", "/cash?month="+month, nil, 200))
+	want := first["amountCents"].(float64) - 1000
+	if flow["closingCents"].(float64) != want {
+		t.Fatalf("closing = %v, want %v", flow["closingCents"], want)
+	}
+	dashboard := data(c.call("GET", "/dashboard", nil, 200))
+	if dashboard["monthlyRevenueCents"].(float64) != 5000 || dashboard["balanceCents"].(float64) != want {
+		t.Fatalf("unexpected dashboard: %v", dashboard)
+	}
+
+	c.call("POST", "/auth/logout", nil, 204)
+	c.call("GET", "/customers", nil, 401)
+}

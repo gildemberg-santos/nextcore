@@ -49,6 +49,7 @@ Site institucional da **NextCore**, uma software house. A marca parte do briefin
 | Ícones        | SVG inline em `AppIcon.vue`                 |
 | Estado global | Composables locais; sem store por enquanto  |
 | Qualidade     | ESLint, Prettier, Husky, lint-staged        |
+| Admin (API)   | Go + Chi + MongoDB em `backend/`            |
 | SEO           | Composables `useSeo` + JSON-LD por rota     |
 
 ```text
@@ -85,6 +86,8 @@ scripts/
 | `npm run build`     | Build + postbuild (robots/sitemap) |
 | `npm run preview`   | Preview do build                   |
 | `npm test`          | lint + typecheck + build           |
+| `make test-api`     | Testes da API Go                   |
+| `make up`           | Site, API e MongoDB em Docker      |
 
 ## 7. Pendências externas
 

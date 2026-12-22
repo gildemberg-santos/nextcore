@@ -43,7 +43,40 @@ Equivalentes npm: `npm install`, `npm run dev`, `npm run lint`, `npm run format`
 | `/solucoes/:slug` | Detalhe da solução, entregáveis, quando faz sentido e correlatas |
 | `/sobre`          | Marca, posicionamento, princípios e identidade                   |
 | `/contato`        | Próximo passo, formulário de briefing e dúvidas                  |
+| `/admin/*`        | Área restrita (`noindex`, fora do sitemap)                       |
 | `*`               | Página não encontrada (404, `noindex`)                           |
+
+## Admin
+
+Área restrita em `/admin` para clientes, compras de sistemas, assinaturas mensais, cobranças e fluxo de caixa. API em Go (Chi) com MongoDB em `backend/`, seguindo o padrão do projeto Brocados Lanches.
+
+### Rodar localmente
+
+```bash
+cp .env.example .env   # preencha ADMIN_BOOTSTRAP_NAME, _EMAIL e _PASSWORD (12+ caracteres)
+
+# Opção 1: tudo em Docker (site + API + MongoDB) em http://localhost:8081/admin
+make up
+
+# Opção 2: desenvolvimento (exige Go 1.27 e um MongoDB local)
+make dev-api           # API em :8080
+make dev               # site em :5173, com proxy de /api
+```
+
+### Regras
+
+- **Compras:** a partir de “Aprovado” o valor total vira parcelas mensais. Editar a compra recalcula só o que não foi pago.
+- **Assinaturas:** a mensalidade é gerada quando o mês começa (ao abrir o painel ou as cobranças). Pausar interrompe novas cobranças; reativar não cobra o período pausado.
+- **Cobranças:** o pagamento é registrado manualmente. Não há integração com banco ou gateway.
+- **Caixa:** cobranças pagas entram sozinhas; despesas e outras entradas são lançadas à mão.
+
+### Publicação
+
+O `Dockerfile` gera um container único (nginx com o site e a API) e o `render.yaml` o descreve para o Render. É preciso informar `MONGODB_URI` e as variáveis `ADMIN_BOOTSTRAP_*`. Com HTTPS, use `APP_ENV=production`.
+
+A publicação atual na Vercel serve apenas arquivos estáticos: nela o login do Admin não funciona. Há dois caminhos: mover o site para o container, ou publicar o container e adicionar no `vercel.json`, **antes** da regra existente, um rewrite de `/api/(.*)` para `https://<host-da-api>/api/$1`, definindo `ADMIN_ALLOWED_ORIGIN` com a origem do site.
+
+Testes da API: `make test-api` (o teste de integração roda quando `MONGO_TEST_URI` está definido).
 
 ## Configuração
 
