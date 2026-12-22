@@ -56,6 +56,7 @@ func NewRouter(deps Dependencies) http.Handler {
 			r.Get("/auth/me", func(w http.ResponseWriter, r *http.Request) {
 				writeData(w, http.StatusOK, r.Context().Value(userKey{}))
 			})
+			r.Post("/auth/password", a.changePassword)
 			business := a.Business
 			r.Get("/dashboard", query(a, func(r *http.Request) (service.Dashboard, error) {
 				return business.Dashboard(r.Context())
@@ -187,6 +188,35 @@ func (a *api) login(w http.ResponseWriter, r *http.Request) {
 	}
 	http.SetCookie(w, a.cookie(raw, 0))
 	writeData(w, http.StatusOK, user)
+}
+
+func (a *api) changePassword(w http.ResponseWriter, r *http.Request) {
+	var input struct {
+		CurrentPassword string `json:"currentPassword"`
+		NewPassword     string `json:"newPassword"`
+	}
+	if err := decode(w, r, &input); err != nil {
+		a.writeError(w, r, err)
+		return
+	}
+	user, ok := r.Context().Value(userKey{}).(domain.AdminUser)
+	if !ok {
+		a.writeError(w, r, domain.ErrUnauthorized)
+		return
+	}
+	// Limits guessing of the current password from a stolen session.
+	if a.LoginLimiter != nil && !a.LoginLimiter.Allow("password|"+user.ID) {
+		w.Header().Set("Retry-After", "60")
+		a.writeError(w, r, domain.ErrRateLimited)
+		return
+	}
+	raw, err := a.Auth.ChangePassword(r.Context(), user.ID, input.CurrentPassword, input.NewPassword)
+	if err != nil {
+		a.writeError(w, r, err)
+		return
+	}
+	http.SetCookie(w, a.cookie(raw, 0))
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func (a *api) logout(w http.ResponseWriter, r *http.Request) {

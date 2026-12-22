@@ -150,6 +150,23 @@ func TestAdminFlow(t *testing.T) {
 		t.Fatalf("unexpected dashboard: %v", dashboard)
 	}
 
+	// Changing the password rotates the session and retires the old password.
+	change := func(current, next string) map[string]string {
+		return map[string]string{"currentPassword": current, "newPassword": next}
+	}
+	const next = "another-test-password"
+	otherJar, _ := cookiejar.New(nil)
+	other := client{t: t, http: &http.Client{Jar: otherJar}, base: server.URL}
+	c.call("POST", "/auth/password", change("wrong", next), 422)
+	c.call("POST", "/auth/password", change(password, "short"), 422)
+	// A login elsewhere replaces the session, so sign in again here afterwards.
+	other.call("POST", "/auth/login", map[string]string{"email": "owner@example.test", "password": password}, 200)
+	other.call("POST", "/auth/password", change(password, next), 204)
+	other.call("GET", "/auth/me", nil, 200)
+	c.call("GET", "/auth/me", nil, 401)
+	other.call("POST", "/auth/login", map[string]string{"email": "owner@example.test", "password": password}, 401)
+	c.call("POST", "/auth/login", map[string]string{"email": "owner@example.test", "password": next}, 200)
+
 	c.call("POST", "/auth/logout", nil, 204)
 	c.call("GET", "/customers", nil, 401)
 }

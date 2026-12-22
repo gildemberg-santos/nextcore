@@ -24,6 +24,7 @@ export const ADMIN_NAV = [
   { to: '/admin/assinaturas', label: 'Assinaturas' },
   { to: '/admin/cobrancas', label: 'Cobranças' },
   { to: '/admin/caixa', label: 'Caixa' },
+  { to: '/admin/conta', label: 'Conta' },
 ]
 
 export const CUSTOMER_FIELDS: FormField[] = [

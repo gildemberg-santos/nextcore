@@ -19,6 +19,10 @@ export function useAdminSession() {
     user.value = await api<AdminUser>('/auth/login', 'POST', { email, password })
   }
 
+  async function changePassword(currentPassword: string, newPassword: string) {
+    await api('/auth/password', 'POST', { currentPassword, newPassword })
+  }
+
   async function logout() {
     await api('/auth/logout', 'POST')
     user.value = null
@@ -28,5 +32,5 @@ export function useAdminSession() {
     user.value = null
   }
 
-  return { user: readonly(user), restore, login, logout, clear }
+  return { user: readonly(user), restore, login, logout, changePassword, clear }
 }

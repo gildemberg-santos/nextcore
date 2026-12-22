@@ -68,6 +68,7 @@ make dev               # site em :5173, com proxy de /api
 - **Compras:** a partir de “Aprovado” o valor total vira parcelas mensais. Editar a compra recalcula só o que não foi pago.
 - **Assinaturas:** a mensalidade é gerada quando o mês começa (ao abrir o painel ou as cobranças). Pausar interrompe novas cobranças; reativar não cobra o período pausado.
 - **Cobranças:** o pagamento é registrado manualmente. Não há integração com banco ou gateway.
+- **Conta:** a senha é trocada em `/admin/conta`; a troca encerra as outras sessões. As variáveis `ADMIN_BOOTSTRAP_*` só valem para o primeiro usuário.
 - **Caixa:** cobranças pagas entram sozinhas; despesas e outras entradas são lançadas à mão.
 
 ### Publicação

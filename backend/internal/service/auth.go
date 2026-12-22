@@ -41,15 +41,48 @@ func (a *Auth) Login(ctx context.Context, email, plain string) (domain.AdminUser
 	if err != nil {
 		return domain.AdminUser{}, "", err
 	}
-	if err := a.store.Delete(ctx, Sessions, Filter{"userId": users[0].ID}); err != nil {
-		return domain.AdminUser{}, "", err
+	return users[0], raw, a.startSession(ctx, users[0].ID, raw)
+}
+
+// startSession replaces every session of the user with a single new one.
+func (a *Auth) startSession(ctx context.Context, userID, raw string) error {
+	if err := a.store.Delete(ctx, Sessions, Filter{"userId": userID}); err != nil {
+		return err
 	}
 	now := a.now().UTC()
-	session := domain.Session{
-		TokenHash: token.Hash(raw), UserID: users[0].ID,
+	return a.store.Insert(ctx, Sessions, domain.Session{
+		TokenHash: token.Hash(raw), UserID: userID,
 		ExpiresAt: now.Add(sessionIdle), AbsoluteExpiresAt: now.Add(sessionAbsolute),
+	})
+}
+
+// ChangePassword ends every other session and returns a new token for this one.
+// A wrong current password is a RuleError, so the client does not log out.
+func (a *Auth) ChangePassword(ctx context.Context, userID, current, next string) (string, error) {
+	user, err := get[domain.AdminUser](ctx, a.store, AdminUsers, userID)
+	if err != nil {
+		return "", err
 	}
-	return users[0], raw, a.store.Insert(ctx, Sessions, session)
+	if !password.Verify(user.PasswordHash, current) {
+		return "", rule("A senha atual não confere.")
+	}
+	if err := domain.ValidatePassword(next); err != nil {
+		return "", err
+	}
+	if next == current {
+		return "", rule("A nova senha deve ser diferente da atual.")
+	}
+	if user.PasswordHash, err = password.Hash(next); err != nil {
+		return "", err
+	}
+	raw, err := token.New()
+	if err != nil {
+		return "", err
+	}
+	if err := a.store.Replace(ctx, AdminUsers, user.ID, user); err != nil {
+		return "", err
+	}
+	return raw, a.startSession(ctx, user.ID, raw)
 }
 
 func (a *Auth) Authenticate(ctx context.Context, raw string) (domain.AdminUser, error) {
