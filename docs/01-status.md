@@ -1,6 +1,6 @@
 # Status — NextCore
 
-Atualizado em 2026-12-13.
+Atualizado em 2026-12-22.
 
 ## Estado
 
@@ -19,6 +19,17 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 - **Estados pendentes:** e-mail e LinkedIn sem valor exibem “Canais oficiais em definição” no painel de canais; o formulário de briefing só aparece quando existe e-mail válido; WhatsApp exige dígitos e LinkedIn exige URL `http(s)`.
 - **Acessibilidade:** foco visível, alvos mínimos de 44px, `prefers-reduced-motion` respeitado em CSS e JS, links externos com `rel="noopener noreferrer"` e aviso para leitor de tela, sem `v-html`.
 - **Documentação:** `README.md`, `AGENTS.md`, briefing de marca e este status.
+
+## Admin (2026-12-22)
+
+Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoDB, cobrança registrada manualmente e “caixa” como fluxo dcaixa e conta (troca de senha).
+
+- Rotas `/admin` com login, painel, clientes, compras, assinaturas, cobranças e caixa.
+- Sessão opaca em cookie `HttpOnly`, senha com Argon2id, checagem de origem e limite de tentativas de login.
+- Verificado: `gofmt`, `go vet`, testes com `-race` contra MongoDB 8, `lint`, `typecheck`, `build`, fluxo completo no Chromium em 375/768/1280 usando nginx + API.
+- Não verificado: `docker build` do `Dockerfile` completo (sem rede dentro do build no ambiente usado) e publicação.
+
+Pendente: hospedagem da API e do MongoDB, rotina de backup, aviso de privacidade/LGPD para os dados de clientes, outros usuários e recuperação de senha esquecida.
 
 ## Verificação executada
 

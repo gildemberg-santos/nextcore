@@ -57,8 +57,8 @@ const today = new Date().toISOString().slice(0, 10)
 await ensureDist()
 
 const robots = SITE_URL
-  ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
-  : 'User-agent: *\nAllow: /\n'
+  ? `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  : 'User-agent: *\nAllow: /\nDisallow: /admin\n'
 
 await writeFile(join(dist, 'robots.txt'), robots, 'utf8')
 

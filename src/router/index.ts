@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import DefaultLayout from '@/components/layout/DefaultLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
+import { useAdminSession } from '@/composables/useAdminSession'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -39,6 +40,53 @@ const routes: RouteRecordRaw[] = [
       },
     ],
   },
+  {
+    path: '/admin/entrar',
+    name: 'admin-login',
+    component: () => import('@/pages/admin/AdminLoginPage.vue'),
+  },
+  {
+    path: '/admin',
+    component: () => import('@/components/admin/AdminLayout.vue'),
+    meta: { requiresAdmin: true },
+    children: [
+      {
+        path: '',
+        name: 'admin-dashboard',
+        component: () => import('@/pages/admin/AdminDashboardPage.vue'),
+      },
+      {
+        path: 'clientes',
+        name: 'admin-customers',
+        component: () => import('@/pages/admin/AdminCustomersPage.vue'),
+      },
+      {
+        path: 'compras',
+        name: 'admin-orders',
+        component: () => import('@/pages/admin/AdminOrdersPage.vue'),
+      },
+      {
+        path: 'assinaturas',
+        name: 'admin-subscriptions',
+        component: () => import('@/pages/admin/AdminSubscriptionsPage.vue'),
+      },
+      {
+        path: 'cobrancas',
+        name: 'admin-charges',
+        component: () => import('@/pages/admin/AdminChargesPage.vue'),
+      },
+      {
+        path: 'caixa',
+        name: 'admin-cash',
+        component: () => import('@/pages/admin/AdminCashPage.vue'),
+      },
+      {
+        path: 'conta',
+        name: 'admin-account',
+        component: () => import('@/pages/admin/AdminAccountPage.vue'),
+      },
+    ],
+  },
 ]
 
 export const router = createRouter({
@@ -53,4 +101,9 @@ export const router = createRouter({
     }
     return { top: 0 }
   },
+})
+
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAdmin) return true
+  return (await useAdminSession().restore()) || { name: 'admin-login' }
 })

@@ -1,4 +1,4 @@
-.PHONY: install dev build preview lint lint-fix format format-check typecheck test clean
+.PHONY: up down dev-api test-api install dev build preview lint lint-fix format format-check typecheck test clean
 
 install:
 	npm install
@@ -32,3 +32,16 @@ test:
 
 clean:
 	rm -rf dist
+
+# Admin API (Go + MongoDB). `make up` runs MongoDB and the full site in Docker.
+dev-api:
+	cd backend && set -a && [ -f ../.env ] && . ../.env; set +a; go run ./cmd/api
+
+test-api:
+	cd backend && go test -race ./...
+
+up:
+	docker compose up --build -d
+
+down:
+	docker compose down

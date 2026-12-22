@@ -1,0 +1,24 @@
+# Render Blueprint: one container with nginx (site) and the Go API.
+services:
+  - type: web
+    name: nextcore
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: '10000'
+      - key: MONGO_DB
+        value: nextcore
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_BOOTSTRAP_NAME
+        sync: false
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        sync: false
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false
