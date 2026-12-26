@@ -1,6 +1,6 @@
 # Status — NextCore
 
-Atualizado em 2026-12-22.
+Atualizado em 2026-12-26.
 
 ## Estado
 
@@ -8,7 +8,7 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 
 ## Implementado
 
-- **Rotas:** Home, Soluções, Detalhe de solução (seis slugs), Sobre, Contato e 404 (`noindex`).
+- **Rotas:** Home, Soluções, Detalhe de solução (seis slugs), Projetos, Sobre, Contato e 404 (`noindex`).
 - **Layout:** header sticky com menu mobile em drawer (foco, ESC, scroll lock, `aria-expanded`), skip link, main focável na troca de rota, footer com assinatura da marca.
 - **Conteúdo:** seis serviços com entregáveis e contexto, processo em quatro etapas, princípios, manifesto da marca, FAQ de contato, paleta e identidade.
 - **Copy centralizada:** títulos, intros, CTAs, rótulos e textos de estado vivem em `src/data/*`; componentes e páginas apenas consomem os dados.
@@ -19,6 +19,22 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 - **Estados pendentes:** e-mail e LinkedIn sem valor exibem “Canais oficiais em definição” no painel de canais; o formulário de briefing só aparece quando existe e-mail válido; WhatsApp exige dígitos e LinkedIn exige URL `http(s)`.
 - **Acessibilidade:** foco visível, alvos mínimos de 44px, `prefers-reduced-motion` respeitado em CSS e JS, links externos com `rel="noopener noreferrer"` e aviso para leitor de tela, sem `v-html`.
 - **Documentação:** `README.md`, `AGENTS.md`, briefing de marca e este status.
+
+## Projetos (2026-12-26)
+
+Página `/projetos`, seção “05 — Projetos” na home e link no menu e no rodapé. Dados em `src/data/projects.ts`, tirados dos READMEs/docs de cada repositório; URLs conferidas como serviços com deploy ativo no Render.
+
+| Projeto          | Tipo                 | URL publicada                               |
+| ---------------- | -------------------- | ------------------------------------------- |
+| Cardápio         | Produto NextCore     | `https://cardapio-web-7ei6.onrender.com`    |
+| Agenda           | Produto NextCore     | `https://agenda-web-xnj6.onrender.com`      |
+| Oficina Mecânica | Produto NextCore     | `https://oficina-mecanica-web.onrender.com` |
+| Brocados Lanches | Projeto para cliente | `https://brocados-lanches.onrender.com`     |
+| Matheus Oliveira | Projeto para cliente | `https://matheus-oliveira.onrender.com`     |
+
+Divulgação de Brocados Lanches e Matheus Oliveira autorizada pelos clientes (confirmado pelo responsável em 2026-12-26).
+
+Pendente: trocar as URLs `onrender.com` por domínios próprios quando existirem; imagens/capturas dos projetos.
 
 ## Admin (2026-12-22)
 

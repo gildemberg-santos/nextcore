@@ -51,7 +51,14 @@ async function ensureDist() {
 
 const SITE_URL = await resolveSiteUrl()
 const slugs = await resolveServiceSlugs()
-const paths = ['/', '/solucoes', '/sobre', '/contato', ...slugs.map((slug) => `/solucoes/${slug}`)]
+const paths = [
+  '/',
+  '/solucoes',
+  '/projetos',
+  '/sobre',
+  '/contato',
+  ...slugs.map((slug) => `/solucoes/${slug}`),
+]
 const today = new Date().toISOString().slice(0, 10)
 
 await ensureDist()

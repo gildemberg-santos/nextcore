@@ -7,6 +7,7 @@ export const FOOTER_SOLUTIONS = SERVICES.map((service) => ({
 
 export const FOOTER_COMPANY = [
   { label: 'Soluções', to: '/solucoes' },
+  { label: 'Projetos', to: '/projetos' },
   { label: 'Sobre', to: '/sobre' },
   { label: 'Contato', to: '/contato' },
 ]

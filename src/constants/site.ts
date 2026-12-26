@@ -42,6 +42,7 @@ export const HAS_CONTACT = Boolean(
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Soluções', to: '/solucoes' },
+  { label: 'Projetos', to: '/projetos' },
   { label: 'Sobre', to: '/sobre' },
   { label: 'Contato', to: '/contato' },
 ]

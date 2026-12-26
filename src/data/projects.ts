@@ -1,0 +1,117 @@
+import type { Project } from '@/types/content'
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'cardapio',
+    name: 'Cardápio',
+    kind: 'product',
+    category: 'Alimentação',
+    summary:
+      'Cardápio digital e gestão de pedidos para pizzarias, hamburguerias, restaurantes, cafeterias e outros negócios de alimentação.',
+    highlights: [
+      'Pedido pelo link da loja e pelo QR code da mesa, sem criar conta',
+      'Pedidos, balcão, mesas, caixa, estoque e tela da cozinha',
+      'Cardápio, bairros e taxas, cupons, relatórios e usuários',
+    ],
+    stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
+    url: 'https://cardapio-web-7ei6.onrender.com',
+  },
+  {
+    id: 'agenda',
+    name: 'Agenda',
+    kind: 'product',
+    category: 'Beleza e serviços',
+    summary:
+      'Agendamento online para barbearias, manicures e serviços de beleza, com várias empresas e dados isolados.',
+    highlights: [
+      'Cliente marca, consulta e cancela pela página da empresa',
+      'Agenda por profissional, bloqueios, clientes, caixa e estoque',
+      'Serviços, horários, comissões e regras de agendamento',
+    ],
+    stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
+    url: 'https://agenda-web-xnj6.onrender.com',
+  },
+  {
+    id: 'oficina-mecanica',
+    name: 'Oficina Mecânica',
+    kind: 'product',
+    category: 'Automotivo',
+    summary:
+      'Gestão de oficinas mecânicas na web: clientes, veículos, ordens de serviço, estoque, caixa e painel.',
+    highlights: [
+      'Orçamento com validade, aprovação por item e conversão em OS',
+      'Contas a receber com sinal, parcelas, fiado e taxa de cartão',
+      'Impressão da OS com a logo da oficina',
+    ],
+    stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
+    url: 'https://oficina-mecanica-web.onrender.com',
+  },
+  {
+    id: 'brocados-lanches',
+    name: 'Brocados Lanches',
+    kind: 'client',
+    category: 'Delivery',
+    summary:
+      'Site de pedidos da Brocados Lanches, com cardápio, personalização, carrinho, checkout e envio do pedido pelo WhatsApp.',
+    highlights: [
+      'Cotação de entrega calculada no servidor',
+      'Pedido salvo e acompanhado por link',
+      'Painel com catálogo, loja, pedidos, usuários e auditoria',
+    ],
+    stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript'],
+    url: 'https://brocados-lanches.onrender.com',
+  },
+  {
+    id: 'matheus-oliveira',
+    name: 'Matheus Oliveira',
+    kind: 'client',
+    category: 'Portfólio',
+    summary:
+      'Portfólio pessoal de Matheus Oliveira, com trajetória, linha do tempo e páginas de cases.',
+    highlights: [
+      'Páginas próprias para cada case',
+      'SEO por página, JSON-LD e sitemap',
+      'Animações que respeitam a preferência por menos movimento',
+    ],
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    url: 'https://matheus-oliveira.onrender.com',
+  },
+]
+
+export const PROJECT_KIND_LABEL: Record<Project['kind'], string> = {
+  product: 'Produto NextCore',
+  client: 'Projeto para cliente',
+}
+
+export const PROJECTS_COPY = {
+  hero: {
+    eyebrow: 'Projetos',
+    title: 'Sistemas no ar, feitos pela NextCore.',
+    intro:
+      'Produtos próprios para segmentos que se repetem e projetos sob medida para clientes. Cada um nasce de uma operação real e continua evoluindo.',
+    primaryCta: 'Iniciar um projeto',
+    secondaryCta: 'Explorar soluções',
+  },
+  list: {
+    eyebrow: '01 — Portfólio',
+    title: 'O que já está funcionando.',
+    intro:
+      'Os produtos atendem várias empresas, cada uma com seus dados isolados. Os links abrem a versão publicada de cada projeto.',
+  },
+  home: {
+    eyebrow: '05 — Projetos',
+    title: 'Ideias que já viraram sistema.',
+    intro:
+      'Cardápio digital, agendamento, gestão de oficina, delivery e portfólio: projetos publicados que mostram como trabalhamos.',
+    linkLabel: 'Ver todos os projetos',
+  },
+  card: {
+    visit: 'Ver projeto',
+    stackLabel: 'Tecnologias',
+  },
+  cta: {
+    title: 'Seu negócio pode ser o próximo projeto.',
+    description:
+      'Conte o desafio. A NextCore avalia se um dos produtos já resolve ou se o caminho é um sistema sob medida.',
+  },
+}

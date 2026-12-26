@@ -42,3 +42,16 @@ export type PaletteTone = {
   meaning: string
   onLight?: boolean
 }
+
+export type ProjectKind = 'product' | 'client'
+
+export type Project = {
+  id: string
+  name: string
+  kind: ProjectKind
+  category: string
+  summary: string
+  highlights: string[]
+  stack: string[]
+  url: string
+}
