@@ -38,9 +38,10 @@ Equivalentes npm: `npm install`, `npm run dev`, `npm run lint`, `npm run format`
 
 | Rota              | Conteúdo                                                         |
 | ----------------- | ---------------------------------------------------------------- |
-| `/`               | Home: hero, soluções, manifesto da marca, processo e princípios  |
+| `/`               | Home: hero, soluções, manifesto, processo, princípios e projetos |
 | `/solucoes`       | Visão geral das seis frentes de atuação                          |
 | `/solucoes/:slug` | Detalhe da solução, entregáveis, quando faz sentido e correlatas |
+| `/projetos`       | Projetos publicados: produtos NextCore e projetos para clientes  |
 | `/sobre`          | Marca, posicionamento, princípios e identidade                   |
 | `/contato`        | Próximo passo, formulário de briefing e dúvidas                  |
 | `/admin/*`        | Área restrita (`noindex`, fora do sitemap)                       |

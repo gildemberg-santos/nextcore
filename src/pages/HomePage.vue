@@ -2,6 +2,7 @@
 import { useSeo } from '@/composables/useSeo'
 import { BRAND_MEANING } from '@/data/brand'
 import { HOME } from '@/data/home'
+import { PROJECTS_COPY } from '@/data/projects'
 import { SERVICES } from '@/data/services'
 import { organizationNode, websiteNode } from '@/utils/jsonLd'
 import { getAbsoluteSiteUrl } from '@/utils/siteUrl'
@@ -16,6 +17,7 @@ import CtaSection from '@/components/sections/CtaSection.vue'
 import HeroCore from '@/components/sections/HeroCore.vue'
 import PrincipleGrid from '@/components/sections/PrincipleGrid.vue'
 import ProcessTimeline from '@/components/sections/ProcessTimeline.vue'
+import ProjectGrid from '@/components/sections/ProjectGrid.vue'
 import ServiceGrid from '@/components/sections/ServiceGrid.vue'
 
 const homeJsonLd = {
@@ -248,6 +250,35 @@ useSeo({ jsonLd: homeJsonLd })
 
         <div class="mt-12 md:mt-16">
           <PrincipleGrid />
+        </div>
+      </BaseContainer>
+    </section>
+
+    <section id="projetos" class="section-pad" aria-labelledby="titulo-projetos-home">
+      <BaseContainer>
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+          <div>
+            <BaseEyebrow>{{ PROJECTS_COPY.home.eyebrow }}</BaseEyebrow>
+            <BaseHeading id="titulo-projetos-home" class="max-w-[15ch]">
+              {{ PROJECTS_COPY.home.title }}
+            </BaseHeading>
+          </div>
+          <div class="lg:justify-self-end">
+            <p class="max-w-[46ch] text-sm leading-relaxed text-muted md:text-base">
+              {{ PROJECTS_COPY.home.intro }}
+            </p>
+            <RouterLink
+              to="/projetos"
+              class="link-underline mt-5 inline-flex min-h-[var(--target-min)] items-center gap-2 text-sm text-electric-pale"
+            >
+              {{ PROJECTS_COPY.home.linkLabel }}
+              <AppIcon name="arrow-right" :size="15" />
+            </RouterLink>
+          </div>
+        </div>
+
+        <div class="mt-12 md:mt-14">
+          <ProjectGrid />
         </div>
       </BaseContainer>
     </section>
