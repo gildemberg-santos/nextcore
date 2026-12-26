@@ -32,7 +32,9 @@ Página `/projetos`, seção “05 — Projetos” na home e link no menu e no r
 | Brocados Lanches | Projeto para cliente | `https://brocados-lanches.onrender.com`     |
 | Matheus Oliveira | Projeto para cliente | `https://matheus-oliveira.onrender.com`     |
 
-Pendente: confirmar com os clientes (Brocados Lanches e Matheus Oliveira) a autorização para divulgar o projeto; trocar as URLs `onrender.com` por domínios próprios quando existirem; imagens/capturas dos projetos.
+Divulgação de Brocados Lanches e Matheus Oliveira autorizada pelos clientes (confirmado pelo responsável em 2026-12-26).
+
+Pendente: trocar as URLs `onrender.com` por domínios próprios quando existirem; imagens/capturas dos projetos.
 
 ## Admin (2026-12-22)
 
