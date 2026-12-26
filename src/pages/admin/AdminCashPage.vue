@@ -11,22 +11,22 @@ import { api } from '@/utils/adminApi'
 import { formatDate, formatMoney, today } from '@/utils/format'
 
 const month = ref(today().slice(0, 7))
-const { data, error, run, reload } = useAdminData(() => api<CashFlow>(`/cash?month=${month.value}`))
+const admin = useAdminData(() => api<CashFlow>(`/cash?month=${month.value}`))
+const { data, error, notice } = admin
 const { editing, create, edit, submit, remove } = useEditor(
   '/cash',
   () => CASH_FIELDS,
   () => ({ type: 'out', date: today() }),
-  run,
-  reload,
+  admin,
 )
 
 watch(month, (value) => {
-  if (value) void reload()
+  if (value) void admin.reload()
 })
 </script>
 
 <template>
-  <AdminPage title="Fluxo de caixa" :error="error" :loading="!data">
+  <AdminPage title="Fluxo de caixa" :error="error" :notice="notice" :loading="!data">
     <template #actions>
       <button type="button" class="admin-button admin-button--primary" @click="create">
         Novo lançamento
@@ -76,8 +76,20 @@ watch(month, (value) => {
           <template #actions>
             <span v-if="line.automatic" class="text-xs text-muted">Vem de Cobranças</span>
             <template v-else>
-              <button type="button" class="admin-button" @click="edit(line)">Editar</button>
-              <button type="button" class="admin-button" @click="remove(line, line.description)">
+              <button
+                type="button"
+                class="admin-button"
+                :aria-label="`Editar ${line.description}`"
+                @click="edit(line)"
+              >
+                Editar
+              </button>
+              <button
+                type="button"
+                class="admin-button"
+                :aria-label="`Excluir ${line.description}`"
+                @click="remove(line, line.description)"
+              >
                 Excluir
               </button>
             </template>

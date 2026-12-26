@@ -11,10 +11,11 @@ import type { Customer, Order } from '@/types/admin'
 import { api } from '@/utils/adminApi'
 import { formatDate, formatMoney, today } from '@/utils/format'
 
-const { data, error, run, reload } = useAdminData(async () => ({
+const admin = useAdminData(async () => ({
   items: await api<Order[]>('/orders'),
   customers: await api<Customer[]>('/customers'),
 }))
+const { data, error, notice } = admin
 
 const fields = computed(() =>
   orderFields(
@@ -25,8 +26,7 @@ const { editing, create, edit, submit, remove } = useEditor(
   '/orders',
   () => fields.value,
   () => ({ status: 'quote', installments: '1', firstDueDate: today() }),
-  run,
-  reload,
+  admin,
 )
 
 const customerName = (id: string) =>
@@ -34,7 +34,7 @@ const customerName = (id: string) =>
 </script>
 
 <template>
-  <AdminPage title="Compras de sistemas" :error="error" :loading="!data">
+  <AdminPage title="Compras de sistemas" :error="error" :notice="notice" :loading="!data">
     <template #actions>
       <button
         type="button"
@@ -72,8 +72,20 @@ const customerName = (id: string) =>
           {{ customerName(item.customerId) }} · {{ item.installments }}x · 1º vencimento
           {{ formatDate(item.firstDueDate) }}
           <template #actions>
-            <button type="button" class="admin-button" @click="edit(item)">Editar</button>
-            <button type="button" class="admin-button" @click="remove(item, item.title)">
+            <button
+              type="button"
+              class="admin-button"
+              :aria-label="`Editar ${item.title}`"
+              @click="edit(item)"
+            >
+              Editar
+            </button>
+            <button
+              type="button"
+              class="admin-button"
+              :aria-label="`Excluir ${item.title}`"
+              @click="remove(item, item.title)"
+            >
               Excluir
             </button>
           </template>

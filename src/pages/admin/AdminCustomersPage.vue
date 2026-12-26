@@ -9,13 +9,13 @@ import { CUSTOMER_FIELDS, CUSTOMER_STATUS } from '@/data/admin'
 import type { Customer } from '@/types/admin'
 import { api } from '@/utils/adminApi'
 
-const { data, error, run, reload } = useAdminData(() => api<Customer[]>('/customers'))
+const admin = useAdminData(() => api<Customer[]>('/customers'))
+const { data, error, notice } = admin
 const { editing, create, edit, submit, remove } = useEditor(
   '/customers',
   () => CUSTOMER_FIELDS,
   () => ({ status: 'lead' }),
-  run,
-  reload,
+  admin,
 )
 
 const search = ref('')
@@ -30,7 +30,7 @@ const filtered = computed(() => {
 </script>
 
 <template>
-  <AdminPage title="Clientes" :error="error" :loading="!data">
+  <AdminPage title="Clientes" :error="error" :notice="notice" :loading="!data">
     <template #actions>
       <button type="button" class="admin-button admin-button--primary" @click="create">
         Novo cliente
@@ -60,8 +60,20 @@ const filtered = computed(() => {
         >
           {{ [item.company, item.phone, item.email].filter(Boolean).join(' · ') }}
           <template #actions>
-            <button type="button" class="admin-button" @click="edit(item)">Editar</button>
-            <button type="button" class="admin-button" @click="remove(item, item.name)">
+            <button
+              type="button"
+              class="admin-button"
+              :aria-label="`Editar ${item.name}`"
+              @click="edit(item)"
+            >
+              Editar
+            </button>
+            <button
+              type="button"
+              class="admin-button"
+              :aria-label="`Excluir ${item.name}`"
+              @click="remove(item, item.name)"
+            >
               Excluir
             </button>
           </template>

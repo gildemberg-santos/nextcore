@@ -41,7 +41,7 @@ async function logout() {
           <button type="button" class="admin-button" @click="logout">Sair</button>
         </div>
       </div>
-      <nav aria-label="Admin" class="mx-auto max-w-6xl px-4 pb-3">
+      <nav aria-label="Navegação do admin" class="mx-auto max-w-6xl px-4 pb-3">
         <ul class="flex flex-wrap gap-2">
           <li v-for="item in ADMIN_NAV" :key="item.to">
             <RouterLink

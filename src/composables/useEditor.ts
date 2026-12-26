@@ -1,17 +1,23 @@
-import { ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import type { FormField, FormValues } from '@/types/admin'
 import { api } from '@/utils/adminApi'
 import { moneyInput, parseMoney } from '@/utils/format'
 
 type Identified = { id: string }
 
+type AdminState = {
+  error: Ref<string>
+  notice: Ref<string>
+  run: (action: () => Promise<unknown>, message?: string) => Promise<boolean>
+  reload: () => Promise<void>
+}
+
 /** Create, edit and delete state for one resource. */
 export function useEditor(
   path: string,
   fields: () => FormField[],
   defaults: () => FormValues,
-  run: (action: () => Promise<unknown>) => Promise<boolean>,
-  reload: () => Promise<void>,
+  { error, notice, run, reload }: AdminState,
 ) {
   const editing = ref<{ id: string; values: FormValues } | null>(null)
 
@@ -45,11 +51,12 @@ export function useEditor(
     await api(id ? `${path}/${id}` : path, id ? 'PUT' : 'POST', body)
     editing.value = null
     await reload()
+    if (!error.value) notice.value = id ? 'Alterações salvas.' : 'Cadastro criado.'
   }
 
   async function remove(item: Identified, name: string) {
     if (!window.confirm(`Excluir “${name}”?`)) return
-    await run(() => api(`${path}/${item.id}`, 'DELETE'))
+    await run(() => api(`${path}/${item.id}`, 'DELETE'), `“${name}” excluído.`)
   }
 
   return { editing, create, edit, submit, remove }

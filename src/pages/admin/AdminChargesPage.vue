@@ -9,7 +9,7 @@ import { formatDate, formatMoney, today } from '@/utils/format'
 
 type Filter = 'open' | 'overdue' | 'paid' | 'all'
 
-const { data, error, run } = useAdminData(async () => ({
+const { data, error, notice, run } = useAdminData(async () => ({
   charges: await api<Charge[]>('/charges'),
   customers: await api<Customer[]>('/customers'),
 }))
@@ -32,6 +32,9 @@ const total = computed(() => visible.value.reduce((sum, charge) => sum + charge.
 const customerName = (id: string) =>
   data.value?.customers.find((customer) => customer.id === id)?.name ?? ''
 
+const chargeLabel = (charge: Charge) =>
+  `${charge.description}, ${customerName(charge.customerId)}, ${formatMoney(charge.amountCents)}`
+
 const status = (charge: Charge) =>
   charge.status === 'paid' ? 'Paga' : isOverdue(charge) ? 'Vencida' : 'A vencer'
 
@@ -39,22 +42,28 @@ const tone = (charge: Charge) =>
   charge.status === 'paid' ? 'ok' : isOverdue(charge) ? 'danger' : undefined
 
 function pay(charge: Charge) {
-  return run(() => api(`/charges/${charge.id}/pay`, 'POST', { paidDate: paidDate.value }))
+  return run(
+    () => api(`/charges/${charge.id}/pay`, 'POST', { paidDate: paidDate.value }),
+    `“${charge.description}” recebida.`,
+  )
 }
 
 function unpay(charge: Charge) {
   if (!window.confirm(`Desfazer o pagamento de “${charge.description}”?`)) return
-  return run(() => api(`/charges/${charge.id}/unpay`, 'POST'))
+  return run(
+    () => api(`/charges/${charge.id}/unpay`, 'POST'),
+    `Pagamento de “${charge.description}” desfeito.`,
+  )
 }
 
 function dismiss(charge: Charge) {
   if (!window.confirm(`Dispensar “${charge.description}”? Ela deixa de ser cobrada.`)) return
-  return run(() => api(`/charges/${charge.id}`, 'DELETE'))
+  return run(() => api(`/charges/${charge.id}`, 'DELETE'), `“${charge.description}” dispensada.`)
 }
 </script>
 
 <template>
-  <AdminPage title="Cobranças" :error="error" :loading="!data">
+  <AdminPage title="Cobranças" :error="error" :notice="notice" :loading="!data">
     <template v-if="data">
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
@@ -96,18 +105,25 @@ function dismiss(charge: Charge) {
               v-if="charge.status === 'paid'"
               type="button"
               class="admin-button"
+              :aria-label="`Desfazer pagamento de ${chargeLabel(charge)}`"
               @click="unpay(charge)"
             >
               Desfazer
             </button>
             <template v-else>
-              <button type="button" class="admin-button admin-button--primary" @click="pay(charge)">
+              <button
+                type="button"
+                class="admin-button admin-button--primary"
+                :aria-label="`Receber ${chargeLabel(charge)}`"
+                @click="pay(charge)"
+              >
                 Receber
               </button>
               <button
                 v-if="charge.sourceType === 'subscription'"
                 type="button"
                 class="admin-button"
+                :aria-label="`Dispensar ${chargeLabel(charge)}`"
                 @click="dismiss(charge)"
               >
                 Dispensar

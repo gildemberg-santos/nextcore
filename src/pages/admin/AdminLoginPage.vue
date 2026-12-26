@@ -43,6 +43,8 @@ async function onSubmit() {
             type="email"
             autocomplete="username"
             required
+            :aria-invalid="error ? 'true' : undefined"
+            :aria-describedby="error ? 'login-error' : undefined"
           />
         </div>
         <div>
@@ -54,9 +56,11 @@ async function onSubmit() {
             type="password"
             autocomplete="current-password"
             required
+            :aria-invalid="error ? 'true' : undefined"
+            :aria-describedby="error ? 'login-error' : undefined"
           />
         </div>
-        <p v-if="error" role="alert" class="admin-alert">{{ error }}</p>
+        <p v-if="error" id="login-error" role="alert" class="admin-alert">{{ error }}</p>
         <button type="submit" class="admin-button admin-button--primary w-full" :disabled="sending">
           {{ sending ? 'Entrando…' : 'Entrar' }}
         </button>
