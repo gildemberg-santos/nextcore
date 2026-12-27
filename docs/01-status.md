@@ -48,9 +48,9 @@ Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoD
 
 Acessibilidade revisada (2026-12-26): botões de linha com nome que inclui o item (“Editar Cliente X”, “Receber Parcela 1, Cliente, R$ 100,00”); aviso de sucesso em região `role="status"` sempre presente; foco volta ao botão que abriu o formulário e vai para o conteúdo quando o item clicado some; campos obrigatórios marcados; erros de login e de troca de senha ligados aos campos com `aria-invalid`/`aria-describedby`. Verificado com axe-core (WCAG 2.1 AA, sem violações) em 375/1280 e fluxo de teclado no Chromium com a API simulada.
 
-Publicação (2026-12-27): o container (`Dockerfile`) foi testado no Render em um serviço provisório; o build passou e o nginx e a API sobem. A conexão com o Atlas falhou com `tls: internal error`, sinal de que o IP de origem não está liberado em Network Access. Por decisão do responsável, o serviço provisório foi suspenso para exclusão e a produção segue apenas no site estático `nextcore`: o Admin não está publicado.
+Publicação (2026-12-27): o Admin está no ar em `nextcore.dev.br/admin`. O domínio passou do site estático `nextcore` para o serviço web `nextcore-web` (Docker, plano free, Oregon, health check `/healthz`), conectado ao MongoDB Atlas (banco `nextcore`), com o primeiro usuário criado por `ADMIN_BOOTSTRAP_*`. Verificado: `/healthz` 200, páginas com um `h1` e login respondendo pela API. O site estático `nextcore` e o serviço provisório `nextcore-app` (suspenso) ficaram sem uso e podem ser apagados.
 
-Pendente: hospedagem da API do Admin, rotina de backup, aviso de privacidade/LGPD para os dados de clientes, outros usuários e recuperação de senha esquecida.
+Pendente: trocar as senhas do banco e do Admin compartilhadas na conversa de configuração, rotina de backup, aviso de privacidade/LGPD para os dados de clientes, outros usuários e recuperação de senha esquecida.
 
 ## Verificação executada
 
