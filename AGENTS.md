@@ -92,7 +92,7 @@ scripts/
 ## 7. Pendências externas
 
 - **INPI:** confirmar disponibilidade/registro do nome NextCore.
-- **Domínio:** `nextcore.dev.br` confirmado e `VITE_SITE_URL` definido no Render; falta o rewrite SPA (`/*` → `/index.html`) no serviço estático.
+- **Domínio:** `nextcore.dev.br` confirmado e `VITE_SITE_URL` definido no Render; o postbuild gera `index.html` por rota para links diretos funcionarem no site estático.
 - **Contato:** definir e-mail, WhatsApp e LinkedIn oficiais (`.env`).
 - **Referências visuais:** as imagens de marca anexadas ao briefing não foram inspecionadas por este projeto; revisar com quem tem acesso.
 - **Node:** ambiente local em `v22.11.0`; Vite/ESLint pedem `>=22.12`/`^22.13`. Recomendado atualizar para Node 24 LTS.

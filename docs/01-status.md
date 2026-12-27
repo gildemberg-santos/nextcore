@@ -12,6 +12,7 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 - **Layout:** header sticky com menu mobile em drawer (foco, ESC, scroll lock, `aria-expanded`), skip link, main focável na troca de rota, footer com assinatura da marca.
 - **Conteúdo:** seis serviços com entregáveis e contexto, processo em quatro etapas, princípios, manifesto da marca, FAQ de contato, paleta e identidade.
 - **Copy centralizada:** títulos, intros, CTAs, rótulos e textos de estado vivem em `src/data/*`; componentes e páginas apenas consomem os dados.
+- **Rotas diretas:** o postbuild copia `index.html` para cada rota conhecida (`dist/projetos/index.html` etc.) e gera `404.html`, porque o site estático do Render respondia 404 a links diretos mesmo com a regra de rewrite no painel.
 - **SEO:** `useSeo` por rota (title, description, canonical, OG, Twitter), JSON-LD (`Organization`, `WebSite`, `Service`, `BreadcrumbList`, `AboutPage`, `ContactPage`), `robots.txt` no postbuild e `sitemap.xml` quando `VITE_SITE_URL` existe.
 - **Marca:** símbolo N em SVG, favicon SVG/PNG, ícones PWA 192/512, Apple touch icon e OG 1200×630.
 - **Fontes:** Sora self-hosted (latin e latin-ext), preload no HTML.
@@ -67,15 +68,15 @@ Pendente: MongoDB do `nextcore-app` e domínio próprio, rotina de backup, aviso
 
 ## Pendências
 
-| Item                | Situação                           | Ação                                                                                 |
-| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------ |
-| Nome no INPI        | Não verificado                     | Consultar/registrar antes do lançamento oficial                                      |
-| Domínio             | Confirmado: `nextcore.dev.br`      | `VITE_SITE_URL` definido no Render; falta a regra de rewrite `/*` → `/index.html`    |
-| E-mail oficial      | Não definido                       | Preencher `VITE_CONTACT_EMAIL`                                                       |
-| WhatsApp oficial    | Confirmado: wa.me/558591365507     | Padrão em `src/constants/site.ts`; sobrescrever via `VITE_CONTACT_WHATSAPP` se mudar |
-| LinkedIn oficial    | Não definido                       | Preencher `VITE_CONTACT_LINKEDIN`                                                    |
-| Referências visuais | Imagens anexadas não inspecionadas | Revisar com quem tem acesso                                                          |
-| Node local          | `v22.11.0`                         | Atualizar para Node 24 LTS (Vite/ESLint pedem versões mais novas)                    |
+| Item                | Situação                           | Ação                                                                                      |
+| ------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| Nome no INPI        | Não verificado                     | Consultar/registrar antes do lançamento oficial                                           |
+| Domínio             | Confirmado: `nextcore.dev.br`      | `VITE_SITE_URL` definido no Render; rotas servidas por cópias de `index.html` (postbuild) |
+| E-mail oficial      | Não definido                       | Preencher `VITE_CONTACT_EMAIL`                                                            |
+| WhatsApp oficial    | Confirmado: wa.me/558591365507     | Padrão em `src/constants/site.ts`; sobrescrever via `VITE_CONTACT_WHATSAPP` se mudar      |
+| LinkedIn oficial    | Não definido                       | Preencher `VITE_CONTACT_LINKEDIN`                                                         |
+| Referências visuais | Imagens anexadas não inspecionadas | Revisar com quem tem acesso                                                               |
+| Node local          | `v22.11.0`                         | Atualizar para Node 24 LTS (Vite/ESLint pedem versões mais novas)                         |
 
 ## Observações
 
