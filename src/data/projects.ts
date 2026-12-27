@@ -33,10 +33,10 @@ export const PROJECTS: Project[] = [
       'Serviços, horários, comissões e regras de agendamento',
     ],
     stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
-    url: 'https://agenda-web-xnj6.onrender.com',
+    url: 'https://agenda-web-xnj6.onrender.com/barbearia-exemplo',
     image: {
       base: '/assets/projects/agenda',
-      alt: 'Tela de login da Agenda, com campos de e-mail e senha.',
+      alt: 'Página pública de agendamento da Barbearia Exemplo, conta de demonstração da Agenda, com serviços e preços.',
     },
   },
   {
