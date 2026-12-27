@@ -47,7 +47,9 @@ Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoD
 
 Acessibilidade revisada (2026-12-26): botões de linha com nome que inclui o item (“Editar Cliente X”, “Receber Parcela 1, Cliente, R$ 100,00”); aviso de sucesso em região `role="status"` sempre presente; foco volta ao botão que abriu o formulário e vai para o conteúdo quando o item clicado some; campos obrigatórios marcados; erros de login e de troca de senha ligados aos campos com `aria-invalid`/`aria-describedby`. Verificado com axe-core (WCAG 2.1 AA, sem violações) em 375/1280 e fluxo de teclado no Chromium com a API simulada.
 
-Pendente: hospedagem da API e do MongoDB, rotina de backup, aviso de privacidade/LGPD para os dados de clientes, outros usuários e recuperação de senha esquecida.
+Publicação (2026-12-27): criado no Render o serviço `nextcore-app` (Docker, plano free, região Oregon, auto-deploy da `main`, health check `/healthz`) com `APP_ENV=production` e `MONGO_DB=nextcore`. O build da imagem no Render passou; o primeiro deploy para no `ping mongo`, como esperado sem a URI. Falta o responsável preencher `MONGODB_URI` e `ADMIN_BOOTSTRAP_*` no painel e liberar o acesso do Render no Atlas; o acesso do MCP ao Atlas está desativado nas organizações da conta. O serviço estático `nextcore` continua no ar até a troca.
+
+Pendente: MongoDB do `nextcore-app` e domínio próprio, rotina de backup, aviso de privacidade/LGPD para os dados de clientes, outros usuários e recuperação de senha esquecida.
 
 ## Verificação executada
 
