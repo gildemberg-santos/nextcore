@@ -25,17 +25,17 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 
 Página `/projetos`, seção “05 — Projetos” na home e link no menu e no rodapé. Dados em `src/data/projects.ts`, tirados dos READMEs/docs de cada repositório; URLs conferidas como serviços com deploy ativo no Render.
 
-| Projeto          | Tipo                 | URL publicada                               |
-| ---------------- | -------------------- | ------------------------------------------- |
-| Cardápio         | Produto NextCore     | `https://cardapio-web-7ei6.onrender.com`    |
-| Agenda           | Produto NextCore     | `https://agenda-web-xnj6.onrender.com`      |
-| Oficina Mecânica | Produto NextCore     | `https://oficina-mecanica-web.onrender.com` |
-| Brocados Lanches | Projeto para cliente | `https://brocados-lanches.onrender.com`     |
-| Matheus Oliveira | Projeto para cliente | `https://matheus-oliveira.onrender.com`     |
+| Projeto          | Tipo                 | URL publicada                                            |
+| ---------------- | -------------------- | -------------------------------------------------------- |
+| Cardápio         | Produto NextCore     | `https://cardapio-web-7ei6.onrender.com`                 |
+| Agenda           | Produto NextCore     | `https://agenda-web-xnj6.onrender.com/barbearia-exemplo` |
+| Oficina Mecânica | Produto NextCore     | `https://oficina-mecanica-web.onrender.com`              |
+| Brocados Lanches | Projeto para cliente | `https://brocados-lanches.onrender.com`                  |
+| Matheus Oliveira | Projeto para cliente | `https://matheus-oliveira.onrender.com`                  |
 
 Divulgação de Brocados Lanches e Matheus Oliveira autorizada pelos clientes (confirmado pelo responsável em 2026-12-26).
 
-Capturas (2026-12-27): cada card mostra a tela pública do projeto em produção, capturada a 1280×800 e salva em `public/assets/projects/<id>-{640,1280}.webp`. Cardápio, Agenda e Oficina Mecânica mostram a tela de login, que é a parte pública desses sistemas; Brocados Lanches e Matheus Oliveira mostram a página inicial.
+Capturas (2026-12-27): cada card mostra a tela pública do projeto em produção, capturada a 1280×800 e salva em `public/assets/projects/<id>-{640,1280}.webp`. Agenda mostra a página pública da conta de demonstração “Barbearia Exemplo” (`/barbearia-exemplo`), para onde o link do card também aponta; Cardápio e Oficina Mecânica mostram a tela de login, porque não há loja demo pública em produção; Brocados Lanches e Matheus Oliveira mostram a página inicial.
 
 Pendente: trocar as URLs `onrender.com` por domínios próprios quando existirem; capturas das páginas públicas das lojas e do Admin dos produtos (sem dados reais de clientes).
 
