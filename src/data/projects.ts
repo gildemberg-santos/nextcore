@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
     url: 'https://oficina-mecanica-web.onrender.com',
     image: {
       base: '/assets/projects/oficina-mecanica',
-      alt: 'Tela de login da Oficina Mecânica, com campos de e-mail e senha.',
+      alt: 'Ordem de serviço da Oficina Exemplo, empresa de demonstração com dados fictícios: troca de óleo, filtro e óleo aprovados, alinhamento recusado pelo cliente e saldo a pagar.',
     },
   },
   {
