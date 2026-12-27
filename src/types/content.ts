@@ -61,4 +61,6 @@ export type Project = {
   stack: string[]
   url: string
   image: ProjectImage
+  /** Extra screens shown below the cover image. */
+  extraImages?: ProjectImage[]
 }
