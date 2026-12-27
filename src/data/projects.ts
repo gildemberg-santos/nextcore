@@ -17,7 +17,7 @@ export const PROJECTS: Project[] = [
     url: 'https://cardapio-web-7ei6.onrender.com',
     image: {
       base: '/assets/projects/cardapio',
-      alt: 'Tela de login do Cardápio, com campos de e-mail e senha.',
+      alt: 'Cardápio público da Hamburgueria Exemplo, loja de demonstração com dados fictícios: categorias, busca e hambúrgueres com descrição e preço.',
     },
   },
   {
