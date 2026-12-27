@@ -15,6 +15,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
     url: 'https://cardapio-web-7ei6.onrender.com',
+    image: {
+      base: '/assets/projects/cardapio',
+      alt: 'Tela de login do Cardápio, com campos de e-mail e senha.',
+    },
   },
   {
     id: 'agenda',
@@ -30,6 +34,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
     url: 'https://agenda-web-xnj6.onrender.com',
+    image: {
+      base: '/assets/projects/agenda',
+      alt: 'Tela de login da Agenda, com campos de e-mail e senha.',
+    },
   },
   {
     id: 'oficina-mecanica',
@@ -45,6 +53,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
     url: 'https://oficina-mecanica-web.onrender.com',
+    image: {
+      base: '/assets/projects/oficina-mecanica',
+      alt: 'Tela de login da Oficina Mecânica, com campos de e-mail e senha.',
+    },
   },
   {
     id: 'brocados-lanches',
@@ -60,6 +72,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Go', 'MongoDB', 'Vue 3', 'TypeScript'],
     url: 'https://brocados-lanches.onrender.com',
+    image: {
+      base: '/assets/projects/brocados-lanches',
+      alt: 'Página inicial da Brocados Lanches, com o destaque de um combo de hambúrgueres e o botão para abrir o cardápio.',
+    },
   },
   {
     id: 'matheus-oliveira',
@@ -75,6 +91,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS'],
     url: 'https://matheus-oliveira.onrender.com',
+    image: {
+      base: '/assets/projects/matheus-oliveira',
+      alt: 'Página inicial do portfólio de Matheus Oliveira, com o título “Product Designer para pessoas, produtos e novas possibilidades”.',
+    },
   },
 ]
 
@@ -107,6 +127,8 @@ export const PROJECTS_COPY = {
   },
   card: {
     visit: 'Ver projeto',
+    imageWidth: 1280,
+    imageHeight: 800,
     stackLabel: 'Tecnologias',
   },
   cta: {

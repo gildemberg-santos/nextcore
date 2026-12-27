@@ -10,6 +10,17 @@ defineProps<{
 
 <template>
   <article class="service-card flex h-full flex-col rounded-[var(--radius-card)] p-6 md:p-7">
+    <img
+      :src="`${project.image.base}-640.webp`"
+      :srcset="`${project.image.base}-640.webp 640w, ${project.image.base}-1280.webp 1280w`"
+      sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 90vw"
+      :width="PROJECTS_COPY.card.imageWidth"
+      :height="PROJECTS_COPY.card.imageHeight"
+      :alt="project.image.alt"
+      loading="lazy"
+      decoding="async"
+      class="mb-6 aspect-[8/5] w-full rounded-[calc(var(--radius-card)-0.5rem)] border border-line object-cover object-top"
+    />
     <div class="flex flex-wrap items-center justify-between gap-3">
       <span class="text-[0.625rem] tracking-[0.18em] text-electric-pale uppercase">
         {{ PROJECT_KIND_LABEL[project.kind] }}

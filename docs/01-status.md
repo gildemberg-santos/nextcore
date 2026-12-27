@@ -35,7 +35,9 @@ Página `/projetos`, seção “05 — Projetos” na home e link no menu e no r
 
 Divulgação de Brocados Lanches e Matheus Oliveira autorizada pelos clientes (confirmado pelo responsável em 2026-12-26).
 
-Pendente: trocar as URLs `onrender.com` por domínios próprios quando existirem; imagens/capturas dos projetos.
+Capturas (2026-12-27): cada card mostra a tela pública do projeto em produção, capturada a 1280×800 e salva em `public/assets/projects/<id>-{640,1280}.webp`. Cardápio, Agenda e Oficina Mecânica mostram a tela de login, que é a parte pública desses sistemas; Brocados Lanches e Matheus Oliveira mostram a página inicial.
+
+Pendente: trocar as URLs `onrender.com` por domínios próprios quando existirem; capturas das páginas públicas das lojas e do Admin dos produtos (sem dados reais de clientes).
 
 ## Admin (2026-12-22)
 
