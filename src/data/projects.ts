@@ -76,6 +76,12 @@ export const PROJECTS: Project[] = [
       base: '/assets/projects/brocados-lanches',
       alt: 'Página inicial da Brocados Lanches, com o destaque de um combo de hambúrgueres e o botão para abrir o cardápio.',
     },
+    extraImages: [
+      {
+        base: '/assets/projects/brocados-lanches-cardapio',
+        alt: 'Cardápio público da Brocados Lanches, com as categorias, a busca e os combos em promoção com foto.',
+      },
+    ],
   },
   {
     id: 'matheus-oliveira',
