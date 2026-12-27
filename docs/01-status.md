@@ -70,7 +70,7 @@ Pendente: MongoDB do `nextcore-app` e domínio próprio, rotina de backup, aviso
 | Item                | Situação                           | Ação                                                                                 |
 | ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------ |
 | Nome no INPI        | Não verificado                     | Consultar/registrar antes do lançamento oficial                                      |
-| Domínio             | Não definido                       | Registrar e preencher `VITE_SITE_URL`                                                |
+| Domínio             | Confirmado: `nextcore.dev.br`      | `VITE_SITE_URL` definido no Render; falta a regra de rewrite `/*` → `/index.html`    |
 | E-mail oficial      | Não definido                       | Preencher `VITE_CONTACT_EMAIL`                                                       |
 | WhatsApp oficial    | Confirmado: wa.me/558591365507     | Padrão em `src/constants/site.ts`; sobrescrever via `VITE_CONTACT_WHATSAPP` se mudar |
 | LinkedIn oficial    | Não definido                       | Preencher `VITE_CONTACT_LINKEDIN`                                                    |
