@@ -25,15 +25,16 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 
 Página `/projetos`, seção “05 — Projetos” na home e link no menu e no rodapé. Dados em `src/data/projects.ts`, tirados dos READMEs/docs de cada repositório; URLs conferidas como serviços com deploy ativo no Render.
 
-| Projeto          | Tipo                 | URL publicada                                            |
-| ---------------- | -------------------- | -------------------------------------------------------- |
-| Cardápio         | Produto NextCore     | `https://cardapio-web-7ei6.onrender.com`                 |
-| Agenda           | Produto NextCore     | `https://agenda-web-xnj6.onrender.com/barbearia-exemplo` |
-| Oficina Mecânica | Produto NextCore     | `https://oficina-mecanica-web.onrender.com`              |
-| Brocados Lanches | Projeto para cliente | `https://brocados-lanches.onrender.com`                  |
-| Matheus Oliveira | Projeto para cliente | `https://matheus-oliveira.onrender.com`                  |
+| Projeto             | Tipo                 | URL publicada                                            |
+| ------------------- | -------------------- | -------------------------------------------------------- |
+| Cardápio            | Produto NextCore     | `https://cardapio-web-7ei6.onrender.com`                 |
+| Agenda              | Produto NextCore     | `https://agenda-web-xnj6.onrender.com/barbearia-exemplo` |
+| Oficina Mecânica    | Produto NextCore     | `https://oficina-mecanica-web.onrender.com`              |
+| Brocados Lanches    | Projeto para cliente | `https://brocados-lanches.onrender.com`                  |
+| Esquina da Panelada | Projeto para cliente | `https://esquina-da-panelada.onrender.com`               |
+| Matheus Oliveira    | Projeto para cliente | `https://matheus-oliveira.onrender.com`                  |
 
-Divulgação de Brocados Lanches e Matheus Oliveira autorizada pelos clientes (confirmado pelo responsável em 2026-12-26).
+Divulgação de Brocados Lanches e Matheus Oliveira autorizada pelos clientes (confirmado pelo responsável em 2026-12-26). Esquina da Panelada adicionada em 2026-12-27 como projeto da NextCore, a pedido do responsável; dados do README e de `docs/01-status.md` do repositório, capturas da home e do cardápio do dia em produção (sem o Admin).
 
 Capturas (2026-12-27): cada card mostra a tela pública do projeto em produção, capturada a 1280×800 e salva em `public/assets/projects/<id>-{640,1280}.webp`. Agenda mostra a página pública da conta de demonstração “Barbearia Exemplo” (`/barbearia-exemplo`), para onde o link do card também aponta; Oficina Mecânica mostra o detalhe de uma OS da “Oficina Exemplo”, criada pelo seed do próprio projeto numa instância local, com dados fictícios, porque o sistema não tem página pública nem conta demo em produção (o link do card segue para o login de produção); Cardápio mostra a página pública da “Hamburgueria Exemplo”, uma das lojas do seed do projeto, também capturada numa instância local com dados fictícios (o link do card segue para o site de produção); Brocados Lanches mostra a página inicial e o cardápio público (`extraImages`, sem o Admin, que tem dados reais de clientes); Matheus Oliveira mostra a página inicial.
 

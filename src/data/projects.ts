@@ -84,6 +84,31 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'esquina-da-panelada',
+    name: 'Esquina da Panelada',
+    kind: 'client',
+    category: 'Restaurante',
+    summary:
+      'Autoatendimento do restaurante self-service Esquina da Panelada: o cliente monta a refeição ou pede a panelada e acompanha o pedido em tempo real.',
+    highlights: [
+      'Refeição com 1 ou 2 misturas, acompanhamentos e extras, para retirada ou entrega',
+      'Cardápio do dia com QR Code nas mesas e acompanhamento ao vivo',
+      'Painel com fila da cozinha, cardápio, taxas, caixa e impressão térmica',
+    ],
+    stack: ['Go', 'MongoDB', 'WebSockets', 'Vue 3', 'TypeScript', 'Tailwind CSS'],
+    url: 'https://esquina-da-panelada.onrender.com',
+    image: {
+      base: '/assets/projects/esquina-da-panelada',
+      alt: 'Página inicial da Esquina da Panelada, com o logo, o horário do dia e as opções de ver o cardápio ou fazer o pedido.',
+    },
+    extraImages: [
+      {
+        base: '/assets/projects/esquina-da-panelada-cardapio',
+        alt: 'Cardápio de hoje da Esquina da Panelada, com os preços da refeição e da panelada e as misturas do dia.',
+      },
+    ],
+  },
+  {
     id: 'matheus-oliveira',
     name: 'Matheus Oliveira',
     kind: 'client',
@@ -128,7 +153,7 @@ export const PROJECTS_COPY = {
     eyebrow: '05 — Projetos',
     title: 'Ideias que já viraram sistema.',
     intro:
-      'Cardápio digital, agendamento, gestão de oficina, delivery e portfólio: projetos publicados que mostram como trabalhamos.',
+      'Cardápio digital, agendamento, gestão de oficina, delivery, autoatendimento de restaurante e portfólio: projetos publicados que mostram como trabalhamos.',
     linkLabel: 'Ver todos os projetos',
   },
   card: {

@@ -35,7 +35,7 @@ const projectsJsonLd = {
 useSeo({
   title: 'Projetos',
   description:
-    'Projetos publicados pela NextCore: Cardápio, Agenda, Oficina Mecânica, Brocados Lanches e o portfólio de Matheus Oliveira.',
+    'Projetos publicados pela NextCore: Cardápio, Agenda, Oficina Mecânica, Brocados Lanches, Esquina da Panelada e o portfólio de Matheus Oliveira.',
   jsonLd: projectsJsonLd,
 })
 </script>
