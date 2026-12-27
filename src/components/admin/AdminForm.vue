@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref, useId } from 'vue'
+import { onMounted, onUnmounted, reactive, ref, useId } from 'vue'
 import type { FormField, FormValues } from '@/types/admin'
 
 const props = defineProps<{
@@ -16,7 +16,14 @@ const error = ref('')
 const saving = ref(false)
 const heading = ref<HTMLElement | null>(null)
 
+// Return focus to the button that opened the form, or to the page when it is gone.
+const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+
 onMounted(() => heading.value?.focus())
+onUnmounted(() => {
+  const target = opener?.isConnected ? opener : document.getElementById('conteudo')
+  target?.focus({ preventScroll: true })
+})
 
 async function onSubmit() {
   saving.value = true
@@ -36,13 +43,22 @@ async function onSubmit() {
     <h2 :id="`${id}-heading`" ref="heading" tabindex="-1" class="text-lg font-semibold">
       {{ title }}
     </h2>
-    <form class="mt-4 grid gap-4 sm:grid-cols-2" @submit.prevent="onSubmit">
+    <form
+      class="mt-4 grid gap-4 sm:grid-cols-2"
+      :aria-describedby="error ? `${id}-error` : undefined"
+      @submit.prevent="onSubmit"
+    >
       <div
         v-for="field in fields"
         :key="field.key"
         :class="[field.type === 'textarea' && 'sm:col-span-2']"
       >
-        <label :for="`${id}-${field.key}`" class="field-label">{{ field.label }}</label>
+        <label :for="`${id}-${field.key}`" class="field-label">
+          {{ field.label }}
+          <span v-if="field.required" class="tracking-normal normal-case" aria-hidden="true">
+            (obrigatório)
+          </span>
+        </label>
         <select
           v-if="field.type === 'select'"
           :id="`${id}-${field.key}`"
@@ -77,7 +93,9 @@ async function onSubmit() {
           {{ field.hint }}
         </p>
       </div>
-      <p v-if="error" role="alert" class="admin-alert sm:col-span-2">{{ error }}</p>
+      <p v-if="error" :id="`${id}-error`" role="alert" class="admin-alert sm:col-span-2">
+        {{ error }}
+      </p>
       <div class="flex flex-wrap gap-3 sm:col-span-2">
         <button type="submit" class="admin-button admin-button--primary" :disabled="saving">
           {{ saving ? 'Salvando…' : 'Salvar' }}

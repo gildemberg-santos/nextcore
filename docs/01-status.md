@@ -45,6 +45,8 @@ Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoD
 - Verificado: `gofmt`, `go vet`, testes com `-race` contra MongoDB 8, `lint`, `typecheck`, `build`, fluxo completo no Chromium em 375/768/1280 usando nginx + API.
 - Não verificado: `docker build` do `Dockerfile` completo (sem rede dentro do build no ambiente usado) e publicação.
 
+Acessibilidade revisada (2026-12-26): botões de linha com nome que inclui o item (“Editar Cliente X”, “Receber Parcela 1, Cliente, R$ 100,00”); aviso de sucesso em região `role="status"` sempre presente; foco volta ao botão que abriu o formulário e vai para o conteúdo quando o item clicado some; campos obrigatórios marcados; erros de login e de troca de senha ligados aos campos com `aria-invalid`/`aria-describedby`. Verificado com axe-core (WCAG 2.1 AA, sem violações) em 375/1280 e fluxo de teclado no Chromium com a API simulada.
+
 Pendente: hospedagem da API e do MongoDB, rotina de backup, aviso de privacidade/LGPD para os dados de clientes, outros usuários e recuperação de senha esquecida.
 
 ## Verificação executada

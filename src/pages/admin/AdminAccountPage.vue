@@ -12,12 +12,14 @@ const next = ref('')
 const confirmation = ref('')
 const error = ref('')
 const done = ref(false)
+const mismatch = ref(false)
 const saving = ref(false)
 
 async function onSubmit() {
   error.value = ''
   done.value = false
-  if (next.value !== confirmation.value) {
+  mismatch.value = next.value !== confirmation.value
+  if (mismatch.value) {
     error.value = 'A confirmação não é igual à nova senha.'
     return
   }
@@ -40,7 +42,10 @@ async function onSubmit() {
 </script>
 
 <template>
-  <AdminPage title="Conta">
+  <AdminPage
+    title="Conta"
+    :notice="done ? 'Senha alterada. As outras sessões foram encerradas.' : ''"
+  >
     <section class="admin-card max-w-md" aria-labelledby="password-heading">
       <h2 id="password-heading" class="text-lg font-semibold">Trocar senha</h2>
       <form class="mt-4 space-y-4" @submit.prevent="onSubmit">
@@ -86,12 +91,11 @@ async function onSubmit() {
             autocomplete="new-password"
             class="admin-input"
             required
+            :aria-invalid="mismatch ? 'true' : undefined"
+            :aria-describedby="mismatch ? 'password-error' : undefined"
           />
         </div>
-        <p v-if="error" role="alert" class="admin-alert">{{ error }}</p>
-        <p v-if="done" role="status" class="text-sm">
-          Senha alterada. As outras sessões foram encerradas.
-        </p>
+        <p v-if="error" id="password-error" role="alert" class="admin-alert">{{ error }}</p>
         <button type="submit" class="admin-button admin-button--primary" :disabled="saving">
           {{ saving ? 'Salvando…' : 'Trocar senha' }}
         </button>
