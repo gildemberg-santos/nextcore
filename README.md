@@ -76,7 +76,7 @@ make dev               # site em :5173, com proxy de /api
 
 O `Dockerfile` gera um container único (nginx com o site e a API) e o `render.yaml` o descreve para o Render. É preciso informar `MONGODB_URI` e as variáveis `ADMIN_BOOTSTRAP_*`. Com HTTPS, use `APP_ENV=production`.
 
-Em produção, `nextcore.dev.br` é servido pelo site estático `nextcore` do Render (`https://nextcore-w9nz.onrender.com`), sem a API: nele o login do Admin não funciona. Para publicar o Admin é preciso um serviço que rode o container (ou a API em outro host) com `MONGODB_URI` e `ADMIN_BOOTSTRAP_*` definidos no painel, nunca no repositório.
+Em produção, `nextcore.dev.br` e `www.nextcore.dev.br` apontam para o serviço web `nextcore-web` do Render (Docker, plano free, `https://nextcore-web.onrender.com`), que roda esse container a partir da `main`: site e Admin no mesmo domínio. `MONGODB_URI`, `ADMIN_BOOTSTRAP_*` e `VITE_CONTACT_*` ficam no painel do Render, nunca no repositório. No plano free o serviço hiberna sem acesso, e a primeira visita depois disso demora até cerca de 1 minuto.
 
 Testes da API: `make test-api` (o teste de integração roda quando `MONGO_TEST_URI` está definido).
 
