@@ -76,7 +76,7 @@ make dev               # site em :5173, com proxy de /api
 
 O `Dockerfile` gera um container único (nginx com o site e a API) e o `render.yaml` o descreve para o Render. É preciso informar `MONGODB_URI` e as variáveis `ADMIN_BOOTSTRAP_*`. Com HTTPS, use `APP_ENV=production`.
 
-A publicação atual na Vercel serve apenas arquivos estáticos: nela o login do Admin não funciona. Há dois caminhos: mover o site para o container, ou publicar o container e adicionar no `vercel.json`, **antes** da regra existente, um rewrite de `/api/(.*)` para `https://<host-da-api>/api/$1`, definindo `ADMIN_ALLOWED_ORIGIN` com a origem do site.
+No Render, o serviço `nextcore-app` (Docker, plano free, `https://nextcore-app.onrender.com`) roda esse container a partir da `main`. As variáveis `MONGODB_URI` e `ADMIN_BOOTSTRAP_*` são preenchidas no painel do Render, nunca no repositório. O serviço estático `nextcore` (`https://nextcore-w9nz.onrender.com`) serve só o site, sem a API: nele o login do Admin não funciona.
 
 Testes da API: `make test-api` (o teste de integração roda quando `MONGO_TEST_URI` está definido).
 

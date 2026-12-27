@@ -1,4 +1,4 @@
-import { readFile, writeFile, access } from 'node:fs/promises'
+import { readFile, writeFile, access, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const root = process.cwd()
@@ -39,6 +39,28 @@ async function resolveSiteUrl() {
 async function resolveServiceSlugs() {
   const source = await readFile(join(root, 'src/data/services.ts'), 'utf8')
   return [...source.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1])
+}
+
+async function resolveAdminPaths() {
+  const source = await readFile(join(root, 'src/data/admin.ts'), 'utf8')
+  const nav = [...source.matchAll(/to:\s*'(\/admin[^']*)'/g)].map((match) => match[1])
+  return ['/admin/entrar', ...nav]
+}
+
+/**
+ * Static hosts that ignore SPA rewrites (Render static sites without a dashboard rule)
+ * answer 404 for /projetos. A copy of index.html per known route makes every page load
+ * directly; 404.html lets unknown routes show the app's own not-found page.
+ */
+async function writeRouteEntries(routes) {
+  const html = await readFile(join(dist, 'index.html'), 'utf8')
+  for (const route of routes) {
+    if (route === '/') continue
+    const dir = join(dist, route)
+    await mkdir(dir, { recursive: true })
+    await writeFile(join(dir, 'index.html'), html, 'utf8')
+  }
+  await writeFile(join(dist, '404.html'), html, 'utf8')
 }
 
 async function ensureDist() {
@@ -95,3 +117,9 @@ if (SITE_URL) {
     'postbuild: VITE_SITE_URL não definido. robots.txt gerado sem sitemap; canonical/OG absolutos ficam pendentes.',
   )
 }
+
+const adminPaths = await resolveAdminPaths()
+await writeRouteEntries([...paths, ...adminPaths])
+console.log(
+  `postbuild: index.html copiado para ${paths.length - 1 + adminPaths.length} rotas e 404.html`,
+)

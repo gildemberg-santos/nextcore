@@ -22,7 +22,7 @@ withDefaults(
       class="group grid gap-3 border-b border-line py-6 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8 md:py-7"
     >
       <span
-        class="text-xs font-medium tracking-[0.16em] text-electric-soft/80 transition-colors group-hover:text-electric-pale"
+        class="text-xs font-medium tracking-[0.16em] text-electric-soft transition-colors group-hover:text-electric-pale"
       >
         {{ step.order }}
       </span>
