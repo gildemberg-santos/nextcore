@@ -45,6 +45,12 @@ export type PaletteTone = {
 
 export type ProjectKind = 'product' | 'client'
 
+export type ProjectImage = {
+  /** Base path without size suffix; files are `<base>-640.webp` and `<base>-1280.webp`. */
+  base: string
+  alt: string
+}
+
 export type Project = {
   id: string
   name: string
@@ -54,4 +60,5 @@ export type Project = {
   highlights: string[]
   stack: string[]
   url: string
+  image: ProjectImage
 }
