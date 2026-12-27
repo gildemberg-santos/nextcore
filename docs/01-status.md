@@ -68,15 +68,15 @@ Pendente: hospedagem da API do Admin, rotina de backup, aviso de privacidade/LGP
 
 ## Pendências
 
-| Item                | Situação                           | Ação                                                                                      |
-| ------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- |
-| Nome no INPI        | Não verificado                     | Consultar/registrar antes do lançamento oficial                                           |
-| Domínio             | Confirmado: `nextcore.dev.br`      | `VITE_SITE_URL` definido no Render; rotas servidas por cópias de `index.html` (postbuild) |
-| E-mail oficial      | Não definido                       | Preencher `VITE_CONTACT_EMAIL`                                                            |
-| WhatsApp oficial    | Confirmado: wa.me/558591365507     | Padrão em `src/constants/site.ts`; sobrescrever via `VITE_CONTACT_WHATSAPP` se mudar      |
-| LinkedIn oficial    | Não definido                       | Preencher `VITE_CONTACT_LINKEDIN`                                                         |
-| Referências visuais | Imagens anexadas não inspecionadas | Revisar com quem tem acesso                                                               |
-| Node local          | `v22.11.0`                         | Atualizar para Node 24 LTS (Vite/ESLint pedem versões mais novas)                         |
+| Item                | Situação                                      | Ação                                                                                      |
+| ------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Nome no INPI        | Não verificado                                | Consultar/registrar antes do lançamento oficial                                           |
+| Domínio             | Confirmado: `nextcore.dev.br`                 | `VITE_SITE_URL` definido no Render; rotas servidas por cópias de `index.html` (postbuild) |
+| E-mail oficial      | Confirmado: gildemberg.santos@gmail.com       | `VITE_CONTACT_EMAIL` no Render                                                            |
+| WhatsApp oficial    | Confirmado: wa.me/558591365507                | Padrão em `src/constants/site.ts`; sobrescrever via `VITE_CONTACT_WHATSAPP` se mudar      |
+| LinkedIn oficial    | Confirmado: linkedin.com/in/gildemberg-santos | `VITE_CONTACT_LINKEDIN` no Render                                                         |
+| Referências visuais | Imagens anexadas não inspecionadas            | Revisar com quem tem acesso                                                               |
+| Node local          | `v22.11.0`                                    | Atualizar para Node 24 LTS (Vite/ESLint pedem versões mais novas)                         |
 
 ## Observações
 
