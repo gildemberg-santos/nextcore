@@ -49,6 +49,8 @@ Equivalentes npm: `npm install`, `npm run dev`, `npm run lint`, `npm run format`
 
 ## Admin
 
+O painel mostra indicadores, gráficos de caixa e a receber, compras por situação e próximos vencimentos.
+
 Pode ser instalado como web app: abra `/admin` e use “Instalar app” (Chrome/Edge) ou “Adicionar à Tela de Início” (Safari no iPhone). Precisa de conexão.
 
 Área restrita em `/admin` para clientes, compras de sistemas, assinaturas mensais, cobranças e fluxo de caixa. API em Go (Chi) com MongoDB em `backend/`, seguindo o padrão do projeto Brocados Lanches.

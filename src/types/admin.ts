@@ -83,6 +83,10 @@ export type Dashboard = {
   pendingCents: number
   overdueCents: number
   overdueCharges: Charge[]
+  upcomingCharges: Charge[]
+  history: Array<{ month: string; inCents: number; outCents: number; balanceCents: number }>
+  receivables: Array<{ month: string; amountCents: number }>
+  ordersByStatus: Array<{ status: OrderStatus; count: number; totalCents: number }>
 }
 
 export type FieldType =

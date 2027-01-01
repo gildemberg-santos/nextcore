@@ -150,6 +150,24 @@ func TestAdminFlow(t *testing.T) {
 		t.Fatalf("unexpected dashboard: %v", dashboard)
 	}
 
+	history := dashboard["history"].([]any)
+	current := history[len(history)-1].(map[string]any)
+	if len(history) != 6 || current["month"] != month || current["balanceCents"].(float64) != want ||
+		current["outCents"].(float64) != 1000 {
+		t.Fatalf("unexpected history: %v", history)
+	}
+	var receivable float64
+	for _, item := range dashboard["receivables"].([]any) {
+		receivable += item.(map[string]any)["amountCents"].(float64)
+	}
+	if receivable != dashboard["pendingCents"].(float64)-dashboard["overdueCents"].(float64) {
+		t.Fatalf("receivables %v do not match pending: %v", receivable, dashboard)
+	}
+	approved := dashboard["ordersByStatus"].([]any)[1].(map[string]any)
+	if approved["count"].(float64) != 1 || approved["totalCents"].(float64) != 133333 {
+		t.Fatalf("unexpected orders by status: %v", dashboard["ordersByStatus"])
+	}
+
 	// Changing the password rotates the session and retires the old password.
 	change := func(current, next string) map[string]string {
 		return map[string]string{"currentPassword": current, "newPassword": next}
