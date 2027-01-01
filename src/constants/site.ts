@@ -45,4 +45,5 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Projetos', to: '/projetos' },
   { label: 'Sobre', to: '/sobre' },
   { label: 'Contato', to: '/contato' },
+  { label: 'Admin', to: '/admin' },
 ]

@@ -44,6 +44,8 @@ Pendente: trocar as URLs `onrender.com` por domínios próprios quando existirem
 
 Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoDB, cobrança registrada manualmente e “caixa” como fluxo dcaixa e conta (troca de senha).
 
+- Item “Admin” no menu do cabeçalho (desktop e mobile), apontando para `/admin`; sem sessão, cai no login.
+- Web app: o Admin instala como app próprio (“NextCore Admin”, `public/admin.webmanifest`, abre em `/admin`, janela standalone). Precisa de conexão; não há service worker nem cache offline de dados.
 - Rotas `/admin` com login, painel, clientes, compras, assinaturas, cobranças e caixa.
 - Sessão opaca em cookie `HttpOnly`, senha com Argon2id, checagem de origem e limite de tentativas de login.
 - Verificado: `gofmt`, `go vet`, testes com `-race` contra MongoDB 8, `lint`, `typecheck`, `build`, fluxo completo no Chromium em 375/768/1280 usando nginx + API.

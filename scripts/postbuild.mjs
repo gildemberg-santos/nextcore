@@ -54,11 +54,18 @@ async function resolveAdminPaths() {
  */
 async function writeRouteEntries(routes) {
   const html = await readFile(join(dist, 'index.html'), 'utf8')
+  // The Admin installs as its own app, so its pages must declare it before any script runs.
+  const adminHtml = html
+    .replace('href="/manifest.webmanifest"', 'href="/admin.webmanifest"')
+    .replace(
+      'name="apple-mobile-web-app-title" content="NextCore"',
+      'name="apple-mobile-web-app-title" content="NC Admin"',
+    )
   for (const route of routes) {
     if (route === '/') continue
     const dir = join(dist, route)
     await mkdir(dir, { recursive: true })
-    await writeFile(join(dir, 'index.html'), html, 'utf8')
+    await writeFile(join(dir, 'index.html'), route.startsWith('/admin') ? adminHtml : html, 'utf8')
   }
   await writeFile(join(dist, '404.html'), html, 'utf8')
 }
