@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import DefaultLayout from '@/components/layout/DefaultLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import { useAdminSession } from '@/composables/useAdminSession'
+import { applyWebApp } from '@/utils/webApp'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -107,6 +108,8 @@ export const router = createRouter({
     return { top: 0 }
   },
 })
+
+router.afterEach((to) => applyWebApp(to.path))
 
 router.beforeEach(async (to) => {
   if (!to.meta.requiresAdmin) return true
