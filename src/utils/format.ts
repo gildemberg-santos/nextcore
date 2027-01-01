@@ -30,3 +30,8 @@ export function today() {
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000)
   return local.toISOString().slice(0, 10)
 }
+
+/** "2027-01" becomes "01/27", short enough for a chart axis. */
+export function formatMonthShort(month: string) {
+  return month ? `${month.slice(5)}/${month.slice(2, 4)}` : ''
+}

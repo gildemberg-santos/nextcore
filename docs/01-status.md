@@ -46,6 +46,7 @@ Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoD
 
 - Item “Admin” no menu do cabeçalho (desktop e mobile), apontando para `/admin`; sem sessão, cai no login.
 - Web app: o Admin instala como app próprio (“NextCore Admin”, `public/admin.webmanifest`, abre em `/admin`, janela standalone). Precisa de conexão; não há service worker nem cache offline de dados.
+- Painel: indicadores com comparação ao mês anterior, gráficos dos últimos 6 meses (entradas × saídas e saldo em caixa), a receber nos próximos 6 meses (só cobranças já geradas; mensalidades futuras não entram), compras por situação, vencimentos em 30 dias e vencidas. Gráficos em HTML/CSS próprios (`AdminColumnChart`), com tabela equivalente.
 - Rotas `/admin` com login, painel, clientes, compras, assinaturas, cobranças e caixa.
 - Sessão opaca em cookie `HttpOnly`, senha com Argon2id, checagem de origem e limite de tentativas de login.
 - Verificado: `gofmt`, `go vet`, testes com `-race` contra MongoDB 8, `lint`, `typecheck`, `build`, fluxo completo no Chromium em 375/768/1280 usando nginx + API.

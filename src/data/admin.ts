@@ -17,6 +17,9 @@ export const SUBSCRIPTION_STATUS = { active: 'Ativa', paused: 'Pausada', cancell
 
 export const CASH_TYPE = { in: 'Entrada', out: 'Saída' }
 
+/** Validated for color-vision deficiency and contrast on the dark admin cards. */
+export const CHART_COLORS = { in: '#3987e5', out: '#d95926' }
+
 export const ADMIN_NAV = [
   { to: '/admin', label: 'Painel' },
   { to: '/admin/clientes', label: 'Clientes' },
