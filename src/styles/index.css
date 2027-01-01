@@ -608,6 +608,27 @@ textarea.field-input {
   color: #ffffff;
 }
 
+.admin-nav-link {
+  display: flex;
+  min-height: var(--target-min);
+  align-items: center;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-muted-strong);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.admin-nav-link:hover {
+  background: rgba(245, 247, 250, 0.06);
+}
+
+/* Exact match, so "Painel" (/admin) is not lit on every page. */
+.admin-nav-link.router-link-exact-active {
+  background: var(--color-electric);
+  color: #ffffff;
+}
+
 .admin-badge {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
