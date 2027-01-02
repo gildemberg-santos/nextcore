@@ -32,7 +32,11 @@ server {
         proxy_pass http://127.0.0.1:${API_PORT};
     }
 
+    # postbuild writes an index.html for every route, so anything else is a real 404
+    # (404.html is the app, which renders its own not-found page).
+    error_page 404 /404.html;
+
     location / {
-        try_files $uri $uri/index.html /index.html;
+        try_files $uri $uri/index.html =404;
     }
 }
