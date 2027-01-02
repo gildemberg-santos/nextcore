@@ -18,6 +18,7 @@ const (
 	OrderDelivered   = "delivered"
 	OrderCancelled   = "cancelled"
 
+	SubscriptionTrial     = "trial"
 	SubscriptionActive    = "active"
 	SubscriptionPaused    = "paused"
 	SubscriptionCancelled = "cancelled"
@@ -32,6 +33,13 @@ const (
 	CashOut = "out"
 )
 
+// Referral programme: each paying referred customer takes this much off the
+// referrer's monthly fees, up to the maximum.
+const (
+	ReferralPercent    = 10
+	ReferralMaxPercent = 100
+)
+
 const (
 	DateLayout  = "2006-01-02"
 	MonthLayout = "2006-01"
@@ -43,15 +51,17 @@ const (
 )
 
 type Customer struct {
-	ID        string    `bson:"_id" json:"id"`
-	Name      string    `bson:"name" json:"name"`
-	Company   string    `bson:"company" json:"company"`
-	Email     string    `bson:"email" json:"email"`
-	Phone     string    `bson:"phone" json:"phone"`
-	Document  string    `bson:"document" json:"document"`
-	Notes     string    `bson:"notes" json:"notes"`
-	Status    string    `bson:"status" json:"status"`
-	CreatedAt time.Time `bson:"createdAt" json:"createdAt"`
+	ID       string `bson:"_id" json:"id"`
+	Name     string `bson:"name" json:"name"`
+	Company  string `bson:"company" json:"company"`
+	Email    string `bson:"email" json:"email"`
+	Phone    string `bson:"phone" json:"phone"`
+	Document string `bson:"document" json:"document"`
+	Notes    string `bson:"notes" json:"notes"`
+	Status   string `bson:"status" json:"status"`
+	// ReferredByID is the customer who brought this one.
+	ReferredByID string    `bson:"referredById" json:"referredById"`
+	CreatedAt    time.Time `bson:"createdAt" json:"createdAt"`
 }
 
 // Order is the purchase of a custom system.
@@ -75,6 +85,9 @@ type Subscription struct {
 	DueDay      int    `bson:"dueDay" json:"dueDay"`
 	StartMonth  string `bson:"startMonth" json:"startMonth"`
 	Status      string `bson:"status" json:"status"`
+	// Demonstration period; nothing is billed while Status is trial.
+	TrialStartDate string `bson:"trialStartDate" json:"trialStartDate"`
+	TrialEndDate   string `bson:"trialEndDate" json:"trialEndDate"`
 	// BilledThrough is the last month already turned into a charge.
 	BilledThrough string    `bson:"billedThrough" json:"-"`
 	CreatedAt     time.Time `bson:"createdAt" json:"createdAt"`
@@ -179,6 +192,7 @@ func (c *Customer) Validate() error {
 		text(&c.Phone, "o telefone", maxShort, false),
 		text(&c.Document, "o CPF/CNPJ", maxShort, false),
 		text(&c.Notes, "as observações", maxLong, false),
+		text(&c.ReferredByID, "quem indicou", maxShort, false),
 		oneOf(c.Status, CustomerLead, CustomerActive, CustomerInactive),
 	)
 	if err == nil && c.Email != "" && !strings.Contains(c.Email, "@") {
@@ -213,13 +227,31 @@ func (s *Subscription) Validate() error {
 	if err := first(
 		text(&s.CustomerID, "o cliente", maxShort, true),
 		text(&s.Title, "o nome da assinatura", maxShort, true),
-		oneOf(s.Status, SubscriptionActive, SubscriptionPaused, SubscriptionCancelled),
+		oneOf(s.Status, SubscriptionTrial, SubscriptionActive, SubscriptionPaused, SubscriptionCancelled),
 		amount(s.AmountCents),
 	); err != nil {
 		return err
 	}
 	if s.DueDay < 1 || s.DueDay > 31 {
 		return invalid("O dia de vencimento deve ficar entre 1 e 31.")
+	}
+	for _, date := range []string{s.TrialStartDate, s.TrialEndDate} {
+		if date != "" && !ValidDate(date) {
+			return invalid("Data de demonstração inválida.")
+		}
+	}
+	if s.Status == SubscriptionTrial {
+		if s.TrialEndDate == "" {
+			return invalid("Informe o fim da demonstração.")
+		}
+		if s.TrialStartDate > s.TrialEndDate {
+			return invalid("A demonstração não pode terminar antes de começar.")
+		}
+		return nil
+	}
+	// A demonstration has no first month until it is activated.
+	if s.StartMonth == "" && s.TrialEndDate != "" {
+		return nil
 	}
 	if !ValidMonth(s.StartMonth) || s.StartMonth < "2000-01" {
 		return invalid("Informe o mês de início.")

@@ -48,6 +48,8 @@ Backend e coleta de dados de clientes confirmados pelo responsável: Go + MongoD
 - Web app: o Admin instala como app próprio (“NextCore Admin”, `public/admin.webmanifest`, abre em `/admin`, janela standalone). Precisa de conexão; não há service worker nem cache offline de dados.
 - Painel: indicadores com comparação ao mês anterior, gráficos dos últimos 6 meses (entradas × saídas e saldo em caixa), a receber nos próximos 6 meses (só cobranças já geradas; mensalidades futuras não entram), compras por situação, vencimentos em 30 dias e vencidas. Gráficos em HTML/CSS próprios (`AdminColumnChart`), com tabela equivalente.
 - Menu do Admin: barra lateral fixa a partir de 1024px; em telas menores, cabeçalho fixo com o nome da página e gaveta (`<dialog>`), com foco preso, ESC e trava de rolagem.
+- Demonstração: assinatura em situação “Demonstração”, com início e fim, sem cobrança. O painel conta os dias; a cobrança só começa quando alguém ativa (se o vencimento do mês já passou, no mês seguinte). Prazo livre, confirmação manual (decisão do responsável).
+- Programa de parceria (`/admin/parcerias`, só no Admin): 10% por indicado ativo e pagando, em toda mensalidade de quem indicou, até 100% (decisão do responsável). “Pagando” = assinatura ativa, ao menos uma mensalidade paga e nenhuma vencida. Aplicado quando a mensalidade é gerada; mensalidade zerada nasce como paga e não entra no caixa.
 - Rotas `/admin` com login, painel, clientes, compras, assinaturas, cobranças e caixa.
 - Sessão opaca em cookie `HttpOnly`, senha com Argon2id, checagem de origem e limite de tentativas de login.
 - Verificado: `gofmt`, `go vet`, testes com `-race` contra MongoDB 8, `lint`, `typecheck`, `build`, fluxo completo no Chromium em 375/768/1280 usando nginx + API.

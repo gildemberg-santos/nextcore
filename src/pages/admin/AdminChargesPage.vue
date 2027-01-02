@@ -102,7 +102,7 @@ function dismiss(charge: Charge) {
           <template v-if="charge.paidDate"> · paga em {{ formatDate(charge.paidDate) }}</template>
           <template #actions>
             <button
-              v-if="charge.status === 'paid'"
+              v-if="charge.status === 'paid' && charge.amountCents"
               type="button"
               class="admin-button"
               :aria-label="`Desfazer pagamento de ${chargeLabel(charge)}`"
@@ -110,7 +110,7 @@ function dismiss(charge: Charge) {
             >
               Desfazer
             </button>
-            <template v-else>
+            <template v-else-if="charge.status === 'pending'">
               <button
                 type="button"
                 class="admin-button admin-button--primary"

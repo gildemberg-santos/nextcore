@@ -50,19 +50,21 @@ type StatusTotals struct {
 }
 
 type Dashboard struct {
-	Month               string          `json:"month"`
-	Today               string          `json:"today"`
-	ActiveCustomers     int             `json:"activeCustomers"`
-	ActiveSubscriptions int             `json:"activeSubscriptions"`
-	MonthlyRevenueCents int64           `json:"monthlyRevenueCents"`
-	OpenOrders          int             `json:"openOrders"`
-	BalanceCents        int64           `json:"balanceCents"`
-	MonthInCents        int64           `json:"monthInCents"`
-	MonthOutCents       int64           `json:"monthOutCents"`
-	PendingCents        int64           `json:"pendingCents"`
-	OverdueCents        int64           `json:"overdueCents"`
-	OverdueCharges      []domain.Charge `json:"overdueCharges"`
-	UpcomingCharges     []domain.Charge `json:"upcomingCharges"`
+	Month               string `json:"month"`
+	Today               string `json:"today"`
+	ActiveCustomers     int    `json:"activeCustomers"`
+	ActiveSubscriptions int    `json:"activeSubscriptions"`
+	// Trials are the demonstrations in progress, the soonest to end first.
+	Trials              []domain.Subscription `json:"trials"`
+	MonthlyRevenueCents int64                 `json:"monthlyRevenueCents"`
+	OpenOrders          int                   `json:"openOrders"`
+	BalanceCents        int64                 `json:"balanceCents"`
+	MonthInCents        int64                 `json:"monthInCents"`
+	MonthOutCents       int64                 `json:"monthOutCents"`
+	PendingCents        int64                 `json:"pendingCents"`
+	OverdueCents        int64                 `json:"overdueCents"`
+	OverdueCharges      []domain.Charge       `json:"overdueCharges"`
+	UpcomingCharges     []domain.Charge       `json:"upcomingCharges"`
 	// History ends in the current month.
 	History []MonthTotals `json:"history"`
 	// Receivables starts in the current month and holds only charges already created that are not overdue.
@@ -101,6 +103,10 @@ func (b *Business) cashLines(ctx context.Context) ([]CashLine, error) {
 		lines = append(lines, CashLine{CashEntry: entry})
 	}
 	for _, charge := range paid {
+		// Fees zeroed by the referral discount move no money.
+		if charge.AmountCents == 0 {
+			continue
+		}
 		category := "Compra de sistema"
 		if charge.SourceType == domain.SourceSubscription {
 			category = "Assinatura"
@@ -163,6 +169,7 @@ func (b *Business) Dashboard(ctx context.Context) (Dashboard, error) {
 	result := Dashboard{
 		Month: b.month(), Today: b.today(),
 		OverdueCharges: []domain.Charge{}, UpcomingCharges: []domain.Charge{},
+		Trials: []domain.Subscription{},
 	}
 	today, err := time.Parse(domain.DateLayout, result.Today)
 	if err != nil {
@@ -221,12 +228,21 @@ func (b *Business) Dashboard(ctx context.Context) (Dashboard, error) {
 	if err != nil {
 		return result, err
 	}
+	discounts, err := b.discounts(ctx)
+	if err != nil {
+		return result, err
+	}
 	for _, subscription := range subscriptions {
-		if subscription.Status == domain.SubscriptionActive {
+		switch subscription.Status {
+		case domain.SubscriptionActive:
 			result.ActiveSubscriptions++
-			result.MonthlyRevenueCents += subscription.AmountCents
+			percent := int64(discounts[subscription.CustomerID])
+			result.MonthlyRevenueCents += subscription.AmountCents - subscription.AmountCents*percent/100
+		case domain.SubscriptionTrial:
+			result.Trials = append(result.Trials, subscription)
 		}
 	}
+	slices.SortStableFunc(result.Trials, func(a, c domain.Subscription) int { return cmp.Compare(a.TrialEndDate, c.TrialEndDate) })
 	orders, err := b.Orders(ctx)
 	if err != nil {
 		return result, err

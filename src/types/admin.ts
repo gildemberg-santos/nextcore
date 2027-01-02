@@ -1,6 +1,6 @@
 export type CustomerStatus = 'lead' | 'active' | 'inactive'
 export type OrderStatus = 'quote' | 'approved' | 'development' | 'delivered' | 'cancelled'
-export type SubscriptionStatus = 'active' | 'paused' | 'cancelled'
+export type SubscriptionStatus = 'trial' | 'active' | 'paused' | 'cancelled'
 
 export type AdminUser = { id: string; name: string; email: string }
 
@@ -13,6 +13,7 @@ export type Customer = {
   document: string
   notes: string
   status: CustomerStatus
+  referredById: string
   createdAt: string
 }
 
@@ -36,7 +37,17 @@ export type Subscription = {
   dueDay: number
   startMonth: string
   status: SubscriptionStatus
+  trialStartDate: string
+  trialEndDate: string
   createdAt: string
+}
+
+export type ReferredState = 'qualified' | 'waiting' | 'overdue' | 'trial' | 'inactive'
+
+export type Referrer = {
+  customerId: string
+  discountPercent: number
+  referred: Array<{ customerId: string; state: ReferredState }>
 }
 
 export type Charge = {
@@ -83,6 +94,7 @@ export type Dashboard = {
   pendingCents: number
   overdueCents: number
   overdueCharges: Charge[]
+  trials: Subscription[]
   upcomingCharges: Charge[]
   history: Array<{ month: string; inCents: number; outCents: number; balanceCents: number }>
   receivables: Array<{ month: string; amountCents: number }>

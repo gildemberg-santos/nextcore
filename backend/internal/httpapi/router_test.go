@@ -168,6 +168,64 @@ func TestAdminFlow(t *testing.T) {
 		t.Fatalf("unexpected orders by status: %v", dashboard["ordersByStatus"])
 	}
 
+	// Demonstration: nothing is billed until it is activated.
+	friend := data(c.call("POST", "/customers", map[string]any{"name": "Indicado", "status": "active", "referredById": id}, 201))["id"].(string)
+	c.call("PUT", "/customers/"+id, map[string]any{"name": "Cliente Teste", "status": "active", "referredById": friend}, 422)
+	c.call("DELETE", "/customers/"+id, nil, 422)
+	trial := map[string]any{
+		"customerId": friend, "title": "Agenda", "amountCents": 10000, "dueDay": 31,
+		"status": "trial", "trialEndDate": time.Now().UTC().AddDate(0, 0, 10).Format("2006-01-02"),
+	}
+	before := len(items(c.call("GET", "/charges", nil, 200)))
+	trialID := data(c.call("POST", "/subscriptions", trial, 201))["id"].(string)
+	if got := len(items(c.call("GET", "/charges", nil, 200))); got != before {
+		t.Fatalf("a demonstration must not be billed, got %d charges", got-before)
+	}
+	if got := len(data(c.call("GET", "/dashboard", nil, 200))["trials"].([]any)); got != 1 {
+		t.Fatalf("want 1 trial on the dashboard, got %d", got)
+	}
+	referral := func() (string, float64) {
+		first := items(c.call("GET", "/referrals", nil, 200))[0].(map[string]any)
+		state := first["referred"].([]any)[0].(map[string]any)["state"].(string)
+		return state, first["discountPercent"].(float64)
+	}
+	if state, percent := referral(); state != "trial" || percent != 0 {
+		t.Fatalf("referral during trial = %s %v", state, percent)
+	}
+	trial["status"] = "active"
+	activated := data(c.call("PUT", "/subscriptions/"+trialID, trial, 200))
+	if activated["startMonth"] != month {
+		t.Fatalf("activation must start this month, got %v", activated["startMonth"])
+	}
+	if state, percent := referral(); state != "waiting" || percent != 0 {
+		t.Fatalf("referral before first payment = %s %v", state, percent)
+	}
+	for _, item := range items(c.call("GET", "/charges", nil, 200)) {
+		if charge := item.(map[string]any); charge["customerId"] == friend {
+			c.call("POST", "/charges/"+charge["id"].(string)+"/pay", map[string]string{}, 200)
+		}
+	}
+	if state, percent := referral(); state != "qualified" || percent != 10 {
+		t.Fatalf("referral after payment = %s %v", state, percent)
+	}
+	// The discount applies to fees generated from now on.
+	discounted := data(c.call("POST", "/subscriptions", map[string]any{
+		"customerId": id, "title": "Extra", "amountCents": 20000, "dueDay": 31, "startMonth": month, "status": "active",
+	}, 201))["id"].(string)
+	var fee float64
+	for _, item := range items(c.call("GET", "/charges", nil, 200)) {
+		if charge := item.(map[string]any); charge["sourceId"] == discounted {
+			fee = charge["amountCents"].(float64)
+		}
+	}
+	if fee != 18000 {
+		t.Fatalf("discounted fee = %v, want 18000", fee)
+	}
+	c.call("PUT", "/subscriptions/"+trialID, map[string]any{
+		"customerId": friend, "title": "Agenda", "amountCents": 10000, "dueDay": 31,
+		"status": "trial", "trialEndDate": today,
+	}, 422)
+
 	// Changing the password rotates the session and retires the old password.
 	change := func(current, next string) map[string]string {
 		return map[string]string{"currentPassword": current, "newPassword": next}

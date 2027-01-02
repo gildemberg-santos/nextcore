@@ -8,7 +8,7 @@ import { useAdminData } from '@/composables/useAdminData'
 import { CHART_COLORS, ORDER_STATUS } from '@/data/admin'
 import type { Customer, Dashboard } from '@/types/admin'
 import { api } from '@/utils/adminApi'
-import { formatDate, formatMoney } from '@/utils/format'
+import { formatDate, formatMoney, trialCountdown } from '@/utils/format'
 
 const { data, error } = useAdminData(async () => ({
   summary: await api<Dashboard>('/dashboard'),
@@ -42,6 +42,7 @@ const tiles = computed(() => {
     { label: 'Vencido', value: formatMoney(s.overdueCents) },
     { label: 'Receita mensal de assinaturas', value: formatMoney(s.monthlyRevenueCents) },
     { label: 'Assinaturas ativas', value: String(s.activeSubscriptions) },
+    { label: 'Em demonstração', value: String(s.trials.length) },
     { label: 'Clientes ativos', value: String(s.activeCustomers) },
     { label: 'Sistemas em andamento', value: String(s.openOrders) },
   ]
@@ -134,6 +135,27 @@ const customerName = (id: string) =>
           </ul>
         </section>
       </div>
+      <section aria-labelledby="trials-title">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="trials-title" class="text-lg font-semibold">Demonstrações</h2>
+          <RouterLink to="/admin/assinaturas" class="admin-button">Ver assinaturas</RouterLink>
+        </div>
+        <p v-if="!data.summary.trials.length" class="mt-3 text-muted">
+          Nenhuma demonstração em andamento.
+        </p>
+        <ul v-else class="mt-3 space-y-3">
+          <AdminRow
+            v-for="trial in data.summary.trials"
+            :key="trial.id"
+            :title="customerName(trial.customerId)"
+            :badge="trialCountdown(trial.trialEndDate, data.summary.today)"
+            :tone="trial.trialEndDate < data.summary.today ? 'danger' : undefined"
+            :amount="`${formatMoney(trial.amountCents)}/mês`"
+          >
+            {{ trial.title }} · termina em {{ formatDate(trial.trialEndDate) }}
+          </AdminRow>
+        </ul>
+      </section>
       <section aria-labelledby="upcoming-title">
         <h2 id="upcoming-title" class="text-lg font-semibold">Vencem nos próximos 30 dias</h2>
         <p v-if="!data.summary.upcomingCharges.length" class="mt-3 text-muted">

@@ -35,3 +35,12 @@ export function today() {
 export function formatMonthShort(month: string) {
   return month ? `${month.slice(5)}/${month.slice(2, 4)}` : ''
 }
+
+/** Where a demonstration stands, e.g. "faltam 5 dias". Dates are YYYY-MM-DD. */
+export function trialCountdown(end: string, from = today()) {
+  const days = Math.round((Date.parse(end) - Date.parse(from)) / 86_400_000)
+  if (days === 0) return 'termina hoje'
+  const amount = Math.abs(days) === 1 ? '1 dia' : `${Math.abs(days)} dias`
+  if (days < 0) return `terminou há ${amount}`
+  return `${days === 1 ? 'falta' : 'faltam'} ${amount}`
+}

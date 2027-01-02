@@ -87,6 +87,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/pages/admin/AdminCashPage.vue'),
       },
       {
+        path: 'parcerias',
+        name: 'admin-referrals',
+        component: () => import('@/pages/admin/AdminReferralsPage.vue'),
+      },
+      {
         path: 'conta',
         name: 'admin-account',
         component: () => import('@/pages/admin/AdminAccountPage.vue'),
