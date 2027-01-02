@@ -7,15 +7,16 @@ import AdminRow from '@/components/admin/AdminRow.vue'
 import { useAdminData } from '@/composables/useAdminData'
 import { useEditor } from '@/composables/useEditor'
 import { subscriptionFields, SUBSCRIPTION_STATUS } from '@/data/admin'
-import type { Customer, Subscription } from '@/types/admin'
+import type { Customer, Referrer, Subscription } from '@/types/admin'
 import { api } from '@/utils/adminApi'
-import { formatMoney, formatMonth, today } from '@/utils/format'
+import { formatDate, formatMoney, formatMonth, today, trialCountdown } from '@/utils/format'
 
 const admin = useAdminData(async () => ({
   items: await api<Subscription[]>('/subscriptions'),
   customers: await api<Customer[]>('/customers'),
+  referrers: await api<Referrer[]>('/referrals'),
 }))
-const { data, error, notice } = admin
+const { data, error, notice, run } = admin
 
 const fields = computed(() =>
   subscriptionFields(
@@ -31,6 +32,17 @@ const { editing, create, edit, submit, remove } = useEditor(
 
 const customerName = (id: string) =>
   data.value?.customers.find((customer) => customer.id === id)?.name ?? ''
+const discount = (id: string) =>
+  data.value?.referrers.find((referrer) => referrer.customerId === id)?.discountPercent ?? 0
+
+function activate(item: Subscription) {
+  const question = `Ativar a cobrança de “${item.title}” para ${customerName(item.customerId)}?`
+  if (!window.confirm(question)) return
+  return run(
+    () => api(`/subscriptions/${item.id}`, 'PUT', { ...item, status: 'active' }),
+    `Cobrança de “${item.title}” ativada.`,
+  )
+}
 </script>
 
 <template>
@@ -69,9 +81,27 @@ const customerName = (id: string) =>
           :badge="SUBSCRIPTION_STATUS[item.status]"
           :amount="`${formatMoney(item.amountCents)}/mês`"
         >
-          {{ customerName(item.customerId) }} · vence dia {{ item.dueDay }} · desde
-          {{ formatMonth(item.startMonth) }}
+          {{ customerName(item.customerId) }} · vence dia {{ item.dueDay }}
+          <template v-if="item.status === 'trial'">
+            · demonstração de {{ formatDate(item.trialStartDate) }} a
+            {{ formatDate(item.trialEndDate) }} ({{ trialCountdown(item.trialEndDate) }})
+          </template>
+          <template v-else-if="item.startMonth">
+            · desde {{ formatMonth(item.startMonth) }}
+          </template>
+          <span v-if="item.status === 'active' && discount(item.customerId)" class="block">
+            {{ discount(item.customerId) }}% de desconto por indicação nas próximas mensalidades
+          </span>
           <template #actions>
+            <button
+              v-if="item.status === 'trial'"
+              type="button"
+              class="admin-button admin-button--primary"
+              :aria-label="`Ativar cobrança de ${item.title}`"
+              @click="activate(item)"
+            >
+              Ativar cobrança
+            </button>
             <button
               type="button"
               class="admin-button"

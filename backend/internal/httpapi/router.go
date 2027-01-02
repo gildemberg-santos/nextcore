@@ -65,6 +65,9 @@ func NewRouter(deps Dependencies) http.Handler {
 			resource(r, a, "/orders", business.Orders, business.SaveOrder, business.DeleteOrder)
 			resource(r, a, "/subscriptions", business.Subscriptions, business.SaveSubscription, business.DeleteSubscription)
 
+			r.Get("/referrals", query(a, func(r *http.Request) ([]service.Referrer, error) {
+				return business.Referrals(r.Context())
+			}))
 			r.Get("/charges", query(a, func(r *http.Request) ([]domain.Charge, error) {
 				return business.Charges(r.Context())
 			}))

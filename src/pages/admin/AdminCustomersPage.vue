@@ -5,15 +5,24 @@ import AdminPage from '@/components/admin/AdminPage.vue'
 import AdminRow from '@/components/admin/AdminRow.vue'
 import { useAdminData } from '@/composables/useAdminData'
 import { useEditor } from '@/composables/useEditor'
-import { CUSTOMER_FIELDS, CUSTOMER_STATUS } from '@/data/admin'
+import { customerFields, CUSTOMER_STATUS } from '@/data/admin'
 import type { Customer } from '@/types/admin'
 import { api } from '@/utils/adminApi'
 
 const admin = useAdminData(() => api<Customer[]>('/customers'))
 const { data, error, notice } = admin
+// A customer cannot be their own referrer.
+const fields = computed(() =>
+  customerFields(
+    (data.value ?? [])
+      .filter((item) => item.id !== editing.value?.id)
+      .map((item) => ({ value: item.id, label: item.name })),
+  ),
+)
+const customerName = (id: string) => data.value?.find((item) => item.id === id)?.name
 const { editing, create, edit, submit, remove } = useEditor(
   '/customers',
-  () => CUSTOMER_FIELDS,
+  () => fields.value,
   () => ({ status: 'lead' }),
   admin,
 )
@@ -40,7 +49,7 @@ const filtered = computed(() => {
       v-if="editing"
       :key="editing.id"
       :title="editing.id ? 'Editar cliente' : 'Novo cliente'"
-      :fields="CUSTOMER_FIELDS"
+      :fields="fields"
       :initial="editing.values"
       :submit="submit"
       @cancel="editing = null"
@@ -59,6 +68,9 @@ const filtered = computed(() => {
           :badge="CUSTOMER_STATUS[item.status]"
         >
           {{ [item.company, item.phone, item.email].filter(Boolean).join(' · ') }}
+          <span v-if="customerName(item.referredById)" class="block">
+            Indicado por {{ customerName(item.referredById) }}
+          </span>
           <template #actions>
             <button
               type="button"

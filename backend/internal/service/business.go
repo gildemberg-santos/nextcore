@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"errors"
+	"fmt"
 	"slices"
 	"sync"
 	"time"
@@ -43,6 +44,9 @@ func (b *Business) SaveCustomer(ctx context.Context, id string, input domain.Cus
 	}
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	if err := b.checkReferrer(ctx, id, input.ReferredByID); err != nil {
+		return input, err
+	}
 	if id == "" {
 		input.ID, input.CreatedAt = b.store.NewID(), b.now().UTC()
 		return input, b.store.Insert(ctx, Customers, input)
@@ -68,6 +72,13 @@ func (b *Business) DeleteCustomer(ctx context.Context, id string) error {
 	}
 	if len(orders)+len(subscriptions) > 0 {
 		return rule("Este cliente tem compras ou assinaturas. Marque-o como inativo.")
+	}
+	referred, err := list[domain.Customer](ctx, b.store, Customers, Filter{"referredById": id})
+	if err != nil {
+		return err
+	}
+	if len(referred) > 0 {
+		return rule("Este cliente indicou outros. Marque-o como inativo.")
 	}
 	return b.store.Delete(ctx, Customers, Filter{"_id": id})
 }
@@ -166,14 +177,22 @@ func (b *Business) Subscriptions(ctx context.Context) ([]domain.Subscription, er
 	return items, err
 }
 
-// bill creates the missing monthly charges. The caller holds mu.
-func (b *Business) bill(ctx context.Context, s domain.Subscription) (domain.Subscription, error) {
+// bill creates the missing monthly charges, less the referral discount earned
+// at this moment. The caller holds mu.
+func (b *Business) bill(ctx context.Context, s domain.Subscription, discounts map[string]int) (domain.Subscription, error) {
 	charges := domain.SubscriptionCharges(s, b.month())
 	if len(charges) == 0 {
 		return s, nil
 	}
 	for _, charge := range charges {
 		charge.ID = b.store.NewID()
+		if percent := discounts[s.CustomerID]; percent > 0 {
+			charge.AmountCents -= charge.AmountCents * int64(percent) / 100
+			charge.Description += fmt.Sprintf(", %d%% de desconto por indicação", percent)
+			if charge.AmountCents == 0 {
+				charge.Status, charge.PaidDate = domain.ChargePaid, b.today()
+			}
+		}
 		if err := b.store.Insert(ctx, Charges, charge); err != nil && !errors.Is(err, domain.ErrConflict) {
 			return s, err
 		}
@@ -189,8 +208,12 @@ func (b *Business) billAll(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	discounts, err := b.discounts(ctx)
+	if err != nil {
+		return err
+	}
 	for _, item := range items {
-		if _, err := b.bill(ctx, item); err != nil {
+		if _, err := b.bill(ctx, item, discounts); err != nil {
 			return err
 		}
 	}
@@ -207,12 +230,29 @@ func (b *Business) SaveSubscription(ctx context.Context, id string, input domain
 		return input, err
 	}
 
+	discounts, err := b.discounts(ctx)
+	if err != nil {
+		return input, err
+	}
+	if input.Status == domain.SubscriptionTrial {
+		input.StartMonth = ""
+		if input.TrialStartDate == "" {
+			input.TrialStartDate = min(b.today(), input.TrialEndDate)
+		}
+	}
+
 	if id == "" {
+		if input.Status == domain.SubscriptionActive {
+			if input.StartMonth == "" {
+				return input, rule("Informe o mês de início.")
+			}
+			input.TrialStartDate, input.TrialEndDate = "", ""
+		}
 		input.ID, input.CreatedAt, input.BilledThrough = b.store.NewID(), b.now().UTC(), ""
 		if err := b.store.Insert(ctx, Subscriptions, input); err != nil {
 			return input, err
 		}
-		return b.bill(ctx, input)
+		return b.bill(ctx, input, discounts)
 	}
 
 	current, err := get[domain.Subscription](ctx, b.store, Subscriptions, id)
@@ -220,11 +260,14 @@ func (b *Business) SaveSubscription(ctx context.Context, id string, input domain
 		return input, err
 	}
 	// Bill what was already due under the old terms before changing them.
-	if current, err = b.bill(ctx, current); err != nil {
+	if current, err = b.bill(ctx, current, discounts); err != nil {
 		return input, err
 	}
 	if current.BilledThrough != "" && current.CustomerID != input.CustomerID {
 		return input, rule("Não é possível trocar o cliente de uma assinatura já cobrada.")
+	}
+	if input.Status == domain.SubscriptionTrial && current.BilledThrough != "" {
+		return input, rule("Uma assinatura já cobrada não volta para demonstração.")
 	}
 	input.ID, input.CreatedAt, input.BilledThrough = id, current.CreatedAt, current.BilledThrough
 	// Reactivating must not charge the months spent paused or cancelled.
@@ -233,10 +276,24 @@ func (b *Business) SaveSubscription(ctx context.Context, id string, input domain
 			input.BilledThrough = previous
 		}
 	}
+	if input.Status == domain.SubscriptionActive {
+		if current.Status == domain.SubscriptionTrial {
+			// Activating a demonstration must not create a fee that is already overdue.
+			first := b.month()
+			if domain.DueDateIn(first, input.DueDay) < b.today() {
+				input.BilledThrough = first
+				first = domain.AddMonths(first, 1)
+			}
+			input.StartMonth = max(input.StartMonth, first)
+		}
+		if input.StartMonth == "" {
+			return input, rule("Informe o mês de início.")
+		}
+	}
 	if err := b.store.Replace(ctx, Subscriptions, id, input); err != nil {
 		return input, err
 	}
-	return b.bill(ctx, input)
+	return b.bill(ctx, input, discounts)
 }
 
 func (b *Business) DeleteSubscription(ctx context.Context, id string) error {
@@ -287,6 +344,9 @@ func (b *Business) setPayment(ctx context.Context, id, status, date string) (dom
 	}
 	if charge.Status == status {
 		return charge, domain.ErrConflict
+	}
+	if status == domain.ChargePending && charge.AmountCents == 0 {
+		return charge, rule("Mensalidade zerada pelo desconto não tem pagamento a desfazer.")
 	}
 	charge.Status, charge.PaidDate = status, date
 	return charge, b.store.Replace(ctx, Charges, id, charge)
