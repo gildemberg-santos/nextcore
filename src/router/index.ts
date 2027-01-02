@@ -1,7 +1,9 @@
+import { watch } from 'vue'
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import DefaultLayout from '@/components/layout/DefaultLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import { useAdminSession } from '@/composables/useAdminSession'
+import { useConsent } from '@/composables/useConsent'
 import { applyWebApp } from '@/utils/webApp'
 import { hasTagManager, isAdminPath, loadTagManager } from '@/utils/tagManager'
 
@@ -39,6 +41,11 @@ const routes: RouteRecordRaw[] = [
         path: 'contato',
         name: 'contact',
         component: () => import('@/pages/ContactPage.vue'),
+      },
+      {
+        path: 'privacidade',
+        name: 'privacy',
+        component: () => import('@/pages/PrivacyPage.vue'),
       },
       {
         path: ':pathMatch(.*)*',
@@ -115,9 +122,15 @@ export const router = createRouter({
   },
 })
 
+const { consent } = useConsent()
+
 router.afterEach((to) => {
   applyWebApp(to.path)
-  loadTagManager(to.path)
+  if (consent.value === 'granted') loadTagManager(to.path)
+})
+
+watch(consent, (value) => {
+  if (value === 'granted') loadTagManager(router.currentRoute.value.path)
 })
 
 router.beforeEach(async (to) => {
