@@ -36,9 +36,45 @@ async function resolveSiteUrl() {
   return ''
 }
 
-async function resolveServiceSlugs() {
+/** Title and description of every public route but the home page, which index.html already has. */
+async function resolvePageSeo() {
+  const pages = JSON.parse(await readFile(join(root, 'src/data/seo.json'), 'utf8'))
   const source = await readFile(join(root, 'src/data/services.ts'), 'utf8')
-  return [...source.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1])
+  const services = source.matchAll(
+    /slug:\s*'([^']+)',[\s\S]*?title:\s*'([^']+)',\s*subtitle:\s*'([^']+)'/g,
+  )
+  for (const [, slug, title, description] of services) {
+    pages[`/solucoes/${slug}`] = { title, description }
+  }
+  return pages
+}
+
+const escapeHtml = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+
+/** Crawlers and link previews read this before any script runs; useSeo keeps it afterwards. */
+function withPageHead(html, path, { title, description }) {
+  const fullTitle = escapeHtml(`NextCore — ${title}`)
+  let result = html.replace(/<title>[^<]*<\/title>/, () => `<title>${fullTitle}</title>`)
+  const metas = {
+    'name="description"': escapeHtml(description),
+    'property="og:title"': fullTitle,
+    'property="og:description"': escapeHtml(description),
+    'name="twitter:title"': fullTitle,
+    'name="twitter:description"': escapeHtml(description),
+  }
+  for (const [key, value] of Object.entries(metas)) {
+    const tag = new RegExp(`(<meta\\s+${key}\\s+content=")[^"]*`)
+    if (!tag.test(result)) throw new Error(`postbuild: meta ${key} não encontrada no index.html`)
+    result = result.replace(tag, (_match, start) => `${start}${value}`)
+  }
+  if (!SITE_URL) return result
+  const url = `${SITE_URL}${path}`
+  return result.replace(
+    '</head>',
+    () =>
+      `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n  </head>`,
+  )
 }
 
 async function resolveAdminPaths() {
@@ -65,7 +101,15 @@ async function writeRouteEntries(routes) {
     if (route === '/') continue
     const dir = join(dist, route)
     await mkdir(dir, { recursive: true })
-    await writeFile(join(dir, 'index.html'), route.startsWith('/admin') ? adminHtml : html, 'utf8')
+    await writeFile(
+      join(dir, 'index.html'),
+      route.startsWith('/admin')
+        ? adminHtml
+        : pageSeo[route]
+          ? withPageHead(html, route, pageSeo[route])
+          : html,
+      'utf8',
+    )
   }
   await writeFile(join(dist, '404.html'), html, 'utf8')
 }
@@ -79,15 +123,8 @@ async function ensureDist() {
 }
 
 const SITE_URL = await resolveSiteUrl()
-const slugs = await resolveServiceSlugs()
-const paths = [
-  '/',
-  '/solucoes',
-  '/projetos',
-  '/sobre',
-  '/contato',
-  ...slugs.map((slug) => `/solucoes/${slug}`),
-]
+const pageSeo = await resolvePageSeo()
+const paths = ['/', ...Object.keys(pageSeo)]
 const today = new Date().toISOString().slice(0, 10)
 
 await ensureDist()

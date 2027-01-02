@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PAGE_SEO from '@/data/seo.json'
 import { useSeo } from '@/composables/useSeo'
 import { SERVICES } from '@/data/services'
 import { SOLUTIONS_PAGE } from '@/data/solutionsPage'
@@ -28,9 +29,7 @@ const solutionsJsonLd = {
 }
 
 useSeo({
-  title: 'Soluções',
-  description:
-    'Sistemas personalizados, plataformas de gestão, desenvolvimento web e APIs, integrações, automações e inteligência artificial.',
+  ...PAGE_SEO['/solucoes'],
   jsonLd: solutionsJsonLd,
 })
 </script>

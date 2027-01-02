@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PAGE_SEO from '@/data/seo.json'
 import { reactive } from 'vue'
 import { useSeo } from '@/composables/useSeo'
 import { CONTACT, HAS_CONTACT, HAS_EMAIL } from '@/constants/site'
@@ -27,9 +28,7 @@ const form = reactive({
 })
 
 useSeo({
-  title: 'Contato',
-  description:
-    'Fale com a NextCore. Conte o desafio e descubra como transformar a ideia em direção, estrutura e software.',
+  ...PAGE_SEO['/contato'],
   jsonLd: {
     '@context': 'https://schema.org',
     '@graph': [

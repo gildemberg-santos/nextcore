@@ -13,6 +13,9 @@ Site institucional completo em Vue 3 + TypeScript, pronto para revisão. Nenhum 
 - **Conteúdo:** seis serviços com entregáveis e contexto, processo em quatro etapas, princípios, manifesto da marca, FAQ de contato, paleta e identidade.
 - **Copy centralizada:** títulos, intros, CTAs, rótulos e textos de estado vivem em `src/data/*`; componentes e páginas apenas consomem os dados.
 - **Rotas diretas:** o postbuild copia `index.html` para cada rota conhecida (`dist/projetos/index.html` etc.) e gera `404.html`, porque o site estático do Render respondia 404 a links diretos mesmo com a regra de rewrite no painel.
+- **404 real:** no container, endereço inexistente responde 404 com a página de erro do app. Toda rota nova precisa entrar no postbuild, ou o link direto para ela dá 404.
+- **SEO por página no HTML:** o postbuild grava título, descrição, Open Graph e canonical de cada rota pública (fonte: `src/data/seo.json` e `src/data/services.ts`), sem depender de JavaScript. A home e a página de fallback ficam sem canonical fixo.
+- **Busca orgânica (2027-01-02):** com o serviço hibernando (plano free do Render), `robots.txt` responde `Disallow: /` e as páginas, 429, o que impede o Google de indexar. Pendente decidir como manter o site sempre no ar e cadastrar o domínio no Google Search Console.
 - **SEO:** `useSeo` por rota (title, description, canonical, OG, Twitter), JSON-LD (`Organization`, `WebSite`, `Service`, `BreadcrumbList`, `AboutPage`, `ContactPage`), `robots.txt` no postbuild e `sitemap.xml` quando `VITE_SITE_URL` existe.
 - **Marca:** símbolo N em SVG, favicon SVG/PNG, ícones PWA 192/512, Apple touch icon e OG 1200×630.
 - **Fontes:** Sora self-hosted (latin e latin-ext), preload no HTML.
