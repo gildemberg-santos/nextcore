@@ -3,3 +3,4 @@ node_modules
 coverage
 public/assets/fonts
 public/assets/brand
+public/google*.html
