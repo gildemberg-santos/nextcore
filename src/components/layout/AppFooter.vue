@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router'
 import { HAS_CONTACT, SITE } from '@/constants/site'
 import { CONTACT_PAGE } from '@/data/contact'
 import { FOOTER_COMPANY, FOOTER_COPY, FOOTER_SOLUTIONS } from '@/data/navigation'
+import { useConsent } from '@/composables/useConsent'
 import { getContactLinks } from '@/utils/contact'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import BaseContainer from '@/components/ui/BaseContainer.vue'
@@ -10,6 +11,7 @@ import BaseEyebrow from '@/components/ui/BaseEyebrow.vue'
 import BrandLogo from '@/components/shared/BrandLogo.vue'
 
 const contactItems = getContactLinks()
+const { reopen } = useConsent()
 </script>
 
 <template>
@@ -98,6 +100,19 @@ const contactItems = getContactLinks()
       >
         <p>{{ SITE.copyright }}</p>
         <p class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <RouterLink
+            to="/privacidade"
+            class="inline-flex min-h-[var(--target-min)] items-center text-muted-strong hover:text-paper"
+          >
+            {{ FOOTER_COPY.privacy }}
+          </RouterLink>
+          <button
+            type="button"
+            class="inline-flex min-h-[var(--target-min)] items-center text-muted-strong hover:text-paper"
+            @click="reopen"
+          >
+            {{ FOOTER_COPY.cookies }}
+          </button>
           <span>{{ FOOTER_COPY.madeWith }}</span>
           <a
             href="#topo"

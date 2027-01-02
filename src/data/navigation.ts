@@ -18,6 +18,8 @@ export const FOOTER_COPY = {
   solutionsTitle: 'Soluções',
   companyTitle: 'Navegação',
   contactTitle: 'Contato',
+  privacy: 'Aviso de privacidade',
+  cookies: 'Preferências de cookies',
   madeWith: 'Feito com Vue.js',
   backToTop: 'Voltar ao topo',
 }

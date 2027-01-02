@@ -3,6 +3,7 @@ import { nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppFooter from './AppFooter.vue'
 import AppHeader from './AppHeader.vue'
+import CookieBanner from './CookieBanner.vue'
 import SkipLink from '@/components/shared/SkipLink.vue'
 
 const route = useRoute()
@@ -26,5 +27,6 @@ watch(
       <RouterView />
     </main>
     <AppFooter />
+    <CookieBanner />
   </div>
 </template>

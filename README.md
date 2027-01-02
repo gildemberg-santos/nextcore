@@ -44,6 +44,7 @@ Equivalentes npm: `npm install`, `npm run dev`, `npm run lint`, `npm run format`
 | `/projetos`       | Projetos publicados: produtos NextCore e projetos para clientes  |
 | `/sobre`          | Marca, posicionamento, princípios e identidade                   |
 | `/contato`        | Próximo passo, formulário de briefing e dúvidas                  |
+| `/privacidade`    | Aviso de privacidade e preferências de cookies (LGPD)            |
 | `/admin/*`        | Área restrita (`noindex`, fora do sitemap)                       |
 | `*`               | Página não encontrada (404, `noindex`)                           |
 

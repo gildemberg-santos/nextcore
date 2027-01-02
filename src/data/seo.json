@@ -14,5 +14,9 @@
   "/contato": {
     "title": "Contato",
     "description": "Fale com a NextCore. Conte o desafio e descubra como transformar a ideia em direção, estrutura e software."
+  },
+  "/privacidade": {
+    "title": "Aviso de privacidade",
+    "description": "Como a NextCore trata dados pessoais e cookies, e como exercer seus direitos pela LGPD."
   }
 }
