@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PAGE_SEO from '@/data/seo.json'
 import { useSeo } from '@/composables/useSeo'
 import { ABOUT } from '@/data/about'
 import { BRAND_MEANING, PALETTE } from '@/data/brand'
@@ -31,9 +32,7 @@ const aboutJsonLd = {
 }
 
 useSeo({
-  title: 'Sobre',
-  description:
-    'Conheça a NextCore: uma software house que constrói a base tecnológica para o próximo passo dos negócios.',
+  ...PAGE_SEO['/sobre'],
   jsonLd: aboutJsonLd,
 })
 </script>

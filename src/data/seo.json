@@ -1,0 +1,18 @@
+{
+  "/solucoes": {
+    "title": "Soluções",
+    "description": "Sistemas personalizados, plataformas de gestão, desenvolvimento web e APIs, integrações, automações e inteligência artificial."
+  },
+  "/projetos": {
+    "title": "Projetos",
+    "description": "Projetos publicados pela NextCore: Cardápio, Agenda, Oficina Mecânica, Brocados Lanches, Esquina da Panelada e o portfólio de Matheus Oliveira."
+  },
+  "/sobre": {
+    "title": "Sobre",
+    "description": "Conheça a NextCore: uma software house que constrói a base tecnológica para o próximo passo dos negócios."
+  },
+  "/contato": {
+    "title": "Contato",
+    "description": "Fale com a NextCore. Conte o desafio e descubra como transformar a ideia em direção, estrutura e software."
+  }
+}

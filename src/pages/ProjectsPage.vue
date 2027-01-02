@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PAGE_SEO from '@/data/seo.json'
 import { useSeo } from '@/composables/useSeo'
 import { PROJECTS, PROJECTS_COPY } from '@/data/projects'
 import { organizationNode } from '@/utils/jsonLd'
@@ -33,9 +34,7 @@ const projectsJsonLd = {
 }
 
 useSeo({
-  title: 'Projetos',
-  description:
-    'Projetos publicados pela NextCore: Cardápio, Agenda, Oficina Mecânica, Brocados Lanches, Esquina da Panelada e o portfólio de Matheus Oliveira.',
+  ...PAGE_SEO['/projetos'],
   jsonLd: projectsJsonLd,
 })
 </script>
