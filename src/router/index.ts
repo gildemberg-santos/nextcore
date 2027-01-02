@@ -3,6 +3,7 @@ import DefaultLayout from '@/components/layout/DefaultLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import { useAdminSession } from '@/composables/useAdminSession'
 import { applyWebApp } from '@/utils/webApp'
+import { hasTagManager, isAdminPath, loadTagManager } from '@/utils/tagManager'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -114,9 +115,17 @@ export const router = createRouter({
   },
 })
 
-router.afterEach((to) => applyWebApp(to.path))
+router.afterEach((to) => {
+  applyWebApp(to.path)
+  loadTagManager(to.path)
+})
 
 router.beforeEach(async (to) => {
+  // A script already running cannot be unloaded, so the Admin starts on a fresh page.
+  if (isAdminPath(to.path) && hasTagManager()) {
+    window.location.assign(to.fullPath)
+    return false
+  }
   if (!to.meta.requiresAdmin) return true
   return (await useAdminSession().restore()) || { name: 'admin-login' }
 })

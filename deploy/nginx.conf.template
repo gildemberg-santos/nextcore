@@ -3,6 +3,12 @@ map $http_x_forwarded_proto $forwarded_proto {
     ""      $scheme;
 }
 
+# Google Tag Manager and Analytics are allowed on the public site, never on the Admin.
+map $request_uri $content_security_policy {
+    ~^/admin  "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'";
+    default   "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'";
+}
+
 server {
     listen ${PORT};
     server_name _;
@@ -15,7 +21,7 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "DENY" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'" always;
+    add_header Content-Security-Policy $content_security_policy always;
 
     location /api/ {
         proxy_pass http://127.0.0.1:${API_PORT};
